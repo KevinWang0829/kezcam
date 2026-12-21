@@ -134,6 +134,29 @@
     .pillars { grid-template-columns: 1fr; gap: 40px; padding: 48px 0; }
   }
 
+  /* Tools overview */
+  .tools {
+    display: grid; grid-template-columns: 240px minmax(0, 1fr);
+    gap: 48px; padding: 72px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .tools h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .tool-list { display: flex; flex-direction: column; }
+  .tool-row {
+    display: grid; grid-template-columns: 168px minmax(0, 1fr);
+    gap: 24px; padding: 20px 0;
+    border-bottom: 1px solid var(--hairline);
+    align-items: baseline;
+  }
+  .tool-row:first-child { padding-top: 0; }
+  .tool-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .tool-row b { font-size: 15px; font-weight: 600; }
+  .tool-row p { font-size: 14px; line-height: 1.65; color: var(--secondary); }
+  @media (max-width: 720px) {
+    .tools { grid-template-columns: 1fr; gap: 28px; padding: 48px 0; }
+    .tool-row { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
+  }
+
   /* Install steps */
   .steps {
     display: grid; grid-template-columns: 240px minmax(0, 1fr);
@@ -222,6 +245,32 @@
       <svg class="hand-icon" data-category="instant" data-size="40"></svg>
       <h2><x-t lang="zh-Hant">原畫質輸出照片</x-t><x-t lang="en">Full-resolution photo export</x-t></h2>
       <p><x-t lang="zh-Hant">調到喜歡的樣子除了匯出成 <code>.kezlook</code>，也能直接以原始檔完整解析度、JPEG <code>0.98</code> 輸出保存，並保留 EXIF 拍攝日期與印字。</x-t><x-t lang="en">Besides exporting <code>.kezlook</code> files, you can save any tuned photo directly at its full native resolution as JPEG <code>0.98</code>, keeping EXIF capture dates and stamps.</x-t></p>
+    </div>
+  </section>
+
+  <section class="tools" id="tools">
+    <h2><x-t lang="zh-Hant">內建調色工具</x-t><x-t lang="en">Tools</x-t></h2>
+    <div class="tool-list">
+      <div class="tool-row">
+        <b><x-t lang="zh-Hant">RAW 顯影</x-t><x-t lang="en">RAW development</x-t></b>
+        <p><x-t lang="zh-Hant">白平衡、高光回復、鏡頭校正、局部色調、暗部提亮、降噪與細節。</x-t><x-t lang="en">White balance, highlight recovery, lens correction, local tone mapping, shadow boost, noise reduction and detail.</x-t></p>
+      </div>
+      <div class="tool-row">
+        <b><x-t lang="zh-Hant">光線與 RGB 曲線</x-t><x-t lang="en">Light &amp; RGB curves</x-t></b>
+        <p><x-t lang="zh-Hant">曝光、對比、高光、陰影與褪色，搭配總亮度與紅、綠、藍四組獨立曲線。</x-t><x-t lang="en">Exposure, contrast, highlights, shadows and fade, alongside independent luminance, red, green and blue curves.</x-t></p>
+      </div>
+      <div class="tool-row">
+        <b><x-t lang="zh-Hant">8 色 HSL 與分色</x-t><x-t lang="en">8-colour HSL &amp; split toning</x-t></b>
+        <p><x-t lang="zh-Hant">色溫、色調、飽和度、八色單色（紅、橙、黃、綠、青、藍、紫、洋紅）獨立調整，以及高光／陰影分色。</x-t><x-t lang="en">Temperature, tint, saturation, individual control over 8 hues (red through magenta), and highlight/shadow split toning.</x-t></p>
+      </div>
+      <div class="tool-row">
+        <b><x-t lang="zh-Hant">底片質感與印字</x-t><x-t lang="en">Texture &amp; finish</x-t></b>
+        <p><x-t lang="zh-Hant">顆粒、紅色光暈（Halation）、柔光（Bloom）、柔焦與暗角，加上拍立得相框與日期印字。</x-t><x-t lang="en">Grain, red halation, bloom, softness and vignette, plus instant frames and date stamps.</x-t></p>
+      </div>
+      <div class="tool-row">
+        <b><x-t lang="zh-Hant">多場景自動適應</x-t><x-t lang="en">Scene adaptation</x-t></b>
+        <p><x-t lang="zh-Hant">針對不同光線的照片逐張微調，自動建立隨場景變化的風格規則。</x-t><x-t lang="en">Fine-tune individual photos in different lighting to build adaptive look rules automatically.</x-t></p>
+      </div>
     </div>
   </section>
 
