@@ -78,10 +78,20 @@
     header nav a.hide-sm { display: none; }
   }
 
-  /* Original scroll-driven #expose Hero */
-  #expose { height: 192svh; position: relative; padding: 0; }
+  /* Original scroll-driven #expose Hero with parallax folio exit */
+  #expose { height: 162svh; position: relative; z-index: 1; padding: 0; }
   .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; background: var(--canvas); }
+  .stage-parallax { position: absolute; inset: 0; will-change: transform, opacity; transform-origin: center center; }
   #shot { position: absolute; top: 87svh; }
+  .page-sheet {
+    position: relative; z-index: 2; background: var(--canvas);
+    border-top: 1px solid var(--hairline);
+    box-shadow: 0 -20px 56px rgba(0, 0, 0, 0.06);
+    margin-top: -12svh;
+  }
+  @media (prefers-color-scheme: dark) {
+    .page-sheet { box-shadow: 0 -20px 56px rgba(0, 0, 0, 0.42); }
+  }
   .print, .frame, .shade, .intro { position: absolute; inset: 0; }
   .print, .frame, .frame img { transform-origin: 0 0; will-change: transform; }
   .print { background: #fff; border: 1px solid #e4e4e4; }
@@ -362,6 +372,8 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .prints button, .frame img.alt, .phone-shot img { transition: none; }
+    .stage-parallax { transform: none !important; opacity: 1 !important; }
+    .page-sheet { margin-top: 0; box-shadow: none; }
   }
 </style>
 </head>
@@ -387,18 +399,20 @@
 
 <section id="expose">
   <div class="stage">
-    <div class="print"></div>
-    <div class="frame" id="hero-frame">
-      <img src="assets/zermatt-sea.jpg" fetchpriority="high" alt="策馬特・海鹽" data-en-alt="Zermatt, Sea Salt">
-      <img class="alt" src="assets/zermatt-clean.jpg" alt="策馬特・原色" data-en-alt="Zermatt, Clean">
-      <div class="shade"></div>
-    </div>
-    <div class="legend">
-      <span>Zermatt, Switzerland</span>
-      <span class="hero-toggle" role="group" aria-label="比較風格">
-        <button type="button" data-hero-look="sea" aria-pressed="true"><x-t lang="zh-Hant">海鹽</x-t><x-t lang="en">Sea Salt</x-t></button>
-        <button type="button" data-hero-look="clean" aria-pressed="false"><x-t lang="zh-Hant">原色</x-t><x-t lang="en">Clean</x-t></button>
-      </span>
+    <div class="stage-parallax" id="stage-parallax">
+      <div class="print"></div>
+      <div class="frame" id="hero-frame">
+        <img src="assets/zermatt-sea.jpg" fetchpriority="high" alt="策馬特・海鹽" data-en-alt="Zermatt, Sea Salt">
+        <img class="alt" src="assets/zermatt-clean.jpg" alt="策馬特・原色" data-en-alt="Zermatt, Clean">
+        <div class="shade"></div>
+      </div>
+      <div class="legend">
+        <span>Zermatt, Switzerland</span>
+        <span class="hero-toggle" role="group" aria-label="比較風格">
+          <button type="button" data-hero-look="sea" aria-pressed="true"><x-t lang="zh-Hant">海鹽</x-t><x-t lang="en">Sea Salt</x-t></button>
+          <button type="button" data-hero-look="clean" aria-pressed="false"><x-t lang="zh-Hant">原色</x-t><x-t lang="en">Clean</x-t></button>
+        </span>
+      </div>
     </div>
     <div class="intro">
       <div class="wrap hero">
@@ -416,7 +430,8 @@
   <div id="shot" tabindex="-1" aria-label="策馬特" data-en-aria-label="Zermatt"></div>
 </section>
 
-<main class="wrap">
+<main class="page-sheet">
+<div class="wrap">
   <section class="section first-section tour" id="tour">
     <div>
       <h2><x-t lang="zh-Hant">從按下快門，<br>到記住一趟旅行</x-t><x-t lang="en">From one shot<br>to a whole trip</x-t></h2>
@@ -613,6 +628,7 @@
     <p><x-t lang="zh-Hant">不必註冊帳號。沒有廣告，也沒有分析追蹤。</x-t><x-t lang="en">No account, no ads, no analytics.</x-t></p>
     <a class="text-link" href="./privacy/"><x-t lang="zh-Hant">讀隱私權政策</x-t><x-t lang="en">Read the privacy policy</x-t></a>
   </section>
+</div>
 </main>
 
 <footer>
@@ -661,8 +677,9 @@
     node.ondragstart = () => false;
   }
 
-  // Original scroll-driven #expose Hero print transform + Sea Salt / Clean toggle
-  const stage = $('.stage'), sheet = $('.print'), frame = $('#hero-frame');
+  // Original scroll-driven #expose Hero print transform + Sea Salt / Clean toggle + parallax exit
+  const exposeSection = $('#expose');
+  const stage = $('.stage'), stageParallax = $('#stage-parallax'), sheet = $('.print'), frame = $('#hero-frame');
   const heroPhotos = all('#hero-frame img');
   const photo = heroPhotos[0];
   const intro = $('.intro'), shade = $('.shade'), legend = $('.legend');
@@ -670,7 +687,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = x => Math.max(0, Math.min(1, x));
   const ease = x => x * x * (3 - 2 * x);
-  let geom, scheduled = false, last = -1;
+  let geom, scheduled = false, lastP = -1, lastExit = -1;
 
   function setHeroLook(key) {
     const isClean = key === 'clean';
@@ -691,7 +708,7 @@
     geom = { w, h, x, y, edge, foot, width, px, py, full };
     heroPhotos.forEach(img => { img.style.width = full + 'px'; img.style.height = full * 0.75 + 'px'; });
     Object.assign(legend.style, { left: x + edge + 'px', bottom: y + 'px', width: width + 'px', height: foot + 'px' });
-    last = -1;
+    lastP = -1; lastExit = -1;
     paint();
   }
 
@@ -699,20 +716,32 @@
     scheduled = false;
     const { w, h, x, y, edge, foot, width, px, py, full } = geom;
     const p = clamp(scrollY / (h * 0.87 - 1)), t = reduced.matches ? Number(p > 0.52) : ease(p);
-    if (t === last) return;
-    last = t;
-    const fw = w + (width - w) * t, fh = h + (width * 0.75 - h) * t;
-    const sx = fw / w, sy = fh / h, cover = Math.max(fw, fh * 4 / 3);
-    const imgMatrix = `matrix(${cover / (full * sx)},0,0,${cover / (full * sy)},${(fw - cover) * px / sx},${(fh - cover * 0.75) * py / sy})`;
-    sheet.style.transform = `matrix(${1 - 2 * x * t / w},0,0,${1 - 2 * y * t / h},${x * t},${y * t})`;
-    frame.style.transform = `matrix(${sx},0,0,${sy},${(x + edge) * t},${(y + edge) * t})`;
-    heroPhotos.forEach(img => { img.style.transform = imgMatrix; });
-    intro.style.opacity = shade.style.opacity = 1 - ease(clamp(t * 2.6));
-    if (intro.inert !== (t > 0.38)) intro.inert = t > 0.38;
-    const ready = ease(clamp((t - 0.68) / 0.32));
-    legend.style.opacity = ready;
-    legend.style.pointerEvents = ready > 0.5 ? 'auto' : 'none';
-    if (ready) legend.style.transform = `translateY(${(y + foot / 2) * (1 - t)}px)`;
+    if (t !== lastP) {
+      lastP = t;
+      const fw = w + (width - w) * t, fh = h + (width * 0.75 - h) * t;
+      const sx = fw / w, sy = fh / h, cover = Math.max(fw, fh * 4 / 3);
+      const imgMatrix = `matrix(${cover / (full * sx)},0,0,${cover / (full * sy)},${(fw - cover) * px / sx},${(fh - cover * 0.75) * py / sy})`;
+      sheet.style.transform = `matrix(${1 - 2 * x * t / w},0,0,${1 - 2 * y * t / h},${x * t},${y * t})`;
+      frame.style.transform = `matrix(${sx},0,0,${sy},${(x + edge) * t},${(y + edge) * t})`;
+      heroPhotos.forEach(img => { img.style.transform = imgMatrix; });
+      intro.style.opacity = shade.style.opacity = 1 - ease(clamp(t * 2.6));
+      if (intro.inert !== (t > 0.38)) intro.inert = t > 0.38;
+      const ready = ease(clamp((t - 0.68) / 0.32));
+      legend.style.opacity = ready;
+      legend.style.pointerEvents = ready > 0.5 ? 'auto' : 'none';
+      if (ready) legend.style.transform = `translateY(${(y + foot / 2) * (1 - t)}px)`;
+    }
+    const exit = reduced.matches ? 0 : clamp((scrollY - h * 0.87) / (h * 0.75));
+    if (exit !== lastExit) {
+      lastExit = exit;
+      if (reduced.matches) {
+        stageParallax.style.transform = '';
+        stageParallax.style.opacity = '1';
+      } else {
+        stageParallax.style.transform = `translate3d(0, ${(-exit * h * 0.14).toFixed(1)}px, 0) scale(${(1 - exit * 0.035).toFixed(4)})`;
+        stageParallax.style.opacity = String((1 - exit * 0.45).toFixed(3));
+      }
+    }
   }
 
   measure();
@@ -722,7 +751,7 @@
     if (entry.isIntersecting) addEventListener('scroll', schedule, { passive: true });
     else removeEventListener('scroll', schedule);
     schedule();
-  }).observe(stage);
+  }).observe(exposeSection);
   reduced.addEventListener('change', schedule);
   addEventListener('pageshow', schedule);
   $('.ink-btn').addEventListener('click', () => {
