@@ -157,6 +157,41 @@
     .tool-row { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
   }
 
+  #flow, #tools, #learn-more, #install { scroll-margin-top: 84px; }
+
+  /* Learn more (FAQ rhythm, hairline rows, zero nested boxes) */
+  .faq {
+    display: grid; grid-template-columns: 240px minmax(0, 1fr);
+    gap: 48px; padding: 72px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .faq h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .faq-list { display: flex; flex-direction: column; }
+  .faq details { border-bottom: 1px solid var(--hairline); }
+  .faq details:first-child { border-top: 0; }
+  .faq details:last-child { border-bottom: 0; }
+  .faq summary {
+    list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 20px 0; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  .faq details:first-child summary { padding-top: 0; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; flex: none; font-size: 18px; font-weight: 400; color: var(--quiet);
+    line-height: 1; transition: transform 160ms var(--ease);
+  }
+  .faq details[open] summary::after { content: "−"; color: var(--ink); }
+  .faq details p {
+    font-size: 14px; line-height: 1.75; color: var(--secondary);
+    padding-bottom: 20px; max-width: 640px;
+  }
+  .faq details p + p { padding-top: 0; }
+  @media (max-width: 720px) {
+    .faq { grid-template-columns: 1fr; gap: 24px; padding: 48px 0; }
+    .faq summary { padding: 16px 0; }
+    .faq details p { padding-bottom: 16px; }
+  }
+
   /* Install steps */
   .steps {
     display: grid; grid-template-columns: 240px minmax(0, 1fr);
@@ -248,6 +283,26 @@
     </div>
   </section>
 
+  <section class="steps" id="flow">
+    <h2><x-t lang="zh-Hant">沖洗流程</x-t><x-t lang="en">How it works</x-t></h2>
+    <div class="step-list">
+      <div class="step-item">
+        <span class="step-num">01</span>
+        <div>
+          <b><x-t lang="zh-Hant">RAW 顯影</x-t><x-t lang="en">RAW development</x-t></b>
+          <p><x-t lang="zh-Hant">從感測器原始檔開始，先解出動態範圍、高光回復、暗部提亮、局部色調與降噪銳化，決定這張底片的物理基底。</x-t><x-t lang="en">Starts from the sensor’s raw file to recover dynamic range, highlights, shadow lift, local tone mapping, noise reduction and detail.</x-t></p>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-num">02</span>
+        <div>
+          <b><x-t lang="zh-Hant">風格調色</x-t><x-t lang="en">Look grading</x-t></b>
+          <p><x-t lang="zh-Hant">再於顯影完成的影像上套用光線、RGB 曲線、8 色 HSL、高光／陰影分色與底片質感，塑造這捲底片的個性。</x-t><x-t lang="en">Layers Light, RGB curves, 8-colour HSL, split toning and film texture on top of the developed image to define the look’s character.</x-t></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="tools" id="tools">
     <h2><x-t lang="zh-Hant">內建調色工具</x-t><x-t lang="en">Tools</x-t></h2>
     <div class="tool-list">
@@ -271,6 +326,28 @@
         <b><x-t lang="zh-Hant">多場景自動適應</x-t><x-t lang="en">Scene adaptation</x-t></b>
         <p><x-t lang="zh-Hant">針對不同光線的照片逐張微調，自動建立隨場景變化的風格規則。</x-t><x-t lang="en">Fine-tune individual photos in different lighting to build adaptive look rules automatically.</x-t></p>
       </div>
+    </div>
+  </section>
+
+  <section class="faq" id="learn-more">
+    <h2><x-t lang="zh-Hant">深入了解</x-t><x-t lang="en">Learn more</x-t></h2>
+    <div class="faq-list">
+      <details>
+        <summary><x-t lang="zh-Hant">為什麼「RAW 顯影」和「光線」都有曝光與對比？</x-t><x-t lang="en">Why do both RAW development and Light have exposure and contrast?</x-t></summary>
+        <p><x-t lang="zh-Hant">「RAW 顯影」發生在解碼感測器原始資料的階段。這裡的曝光（EV）與高光減曝能把過亮天空或燈泡原本藏在感測器裡的細節救回來，局部色調、暗部提亮與降噪也都在還沒有壓縮之前處理。</x-t><x-t lang="en">RAW development runs while decoding the sensor data. Its exposure (EV) and highlight protection pull real detail back out of bright skies or lamps, and handle local tone mapping, shadow lift and noise reduction before any display curve is applied.</x-t></p>
+        <p><x-t lang="zh-Hant">「光線」則在顯影完成之後才介入，用曝光、對比、亮部、暗部與褪色去決定最終畫面的反差與氣質，同時對 RAW 與一般快速模式都有效。簡單記法：想救回動態範圍與細節，動「RAW 顯影」；想決定底片風格的反差，動「光線」。</x-t><x-t lang="en">Light runs after development to shape the final look’s mood with exposure, contrast, highlights, shadows and fade — and works on both RAW and Fast mode shots. Rule of thumb: recover detail in RAW development; shape mood in Light.</x-t></p>
+      </details>
+      <details>
+        <summary><x-t lang="zh-Hant">「整個風格」和「這張照片」有什麼差別？</x-t><x-t lang="en">What’s the difference between Whole look and This photo?</x-t></summary>
+        <p><x-t lang="zh-Hant">「整個風格」是你這捲底片的預設配方，所有照片都會先套用這組設定，包括 RAW 顯影、光線、曲線、HSL 與質感。</x-t><x-t lang="en">Whole look is your film’s baseline recipe. Every photograph starts from these settings — RAW development, Light, curves, HSL and texture.</x-t></p>
+        <p><x-t lang="zh-Hant">切到「這張照片」時，你的微調只會記錄在這張照片當前的場景條件上。多調幾張不同光線（例如逆光、室內、夜景）的照片後，Look Creator 會自動歸納出隨場景變化的適應規則，讓同一個風格在不同環境下都能穩定出片。</x-t><x-t lang="en">Switching to This photo saves offsets for just that photograph’s lighting. Once you tune a few shots across different scenes (backlit, indoor, night), Look Creator automatically learns adaptive rules so the same look stays balanced everywhere.</x-t></p>
+      </details>
+      <details>
+        <summary><x-t lang="zh-Hant">ProRAW、一般 RAW 與快速模式有什麼不同？</x-t><x-t lang="en">How do ProRAW, ordinary RAW, and Fast mode differ?</x-t></summary>
+        <p><x-t lang="zh-Hant">ProRAW（DNG）保留了 Apple 影像管線的多幀降噪與寬廣動態範圍，同時仍保有線性色階與高光餘裕，是最推薦用來製作高品質風格的來源。</x-t><x-t lang="en">ProRAW (DNG) combines Apple’s multi-frame noise reduction and wide dynamic range with linear headroom, making it the recommended source for high-quality looks.</x-t></p>
+        <p><x-t lang="zh-Hant">一般 RAW（Bayer DNG）直接來自感測器、幾乎沒有機身銳化與計算攝影干預，顆粒與光影更接近傳統數位／底片相機，但雜訊會略高、需要搭配降噪與細節微調。</x-t><x-t lang="en">Ordinary RAW (Bayer DNG) comes straight from the sensor with minimal sharpening or computational processing. It feels more organic and camera-like, though it carries more grain and may need light noise reduction.</x-t></p>
+        <p><x-t lang="zh-Hant">快速模式（Fast）使用 iOS 已經處理好的影像直接套用風格，拍攝與存檔速度最快，適合日常隨手拍；但它不含 RAW 原始資料，因此不會經過「RAW 顯影」階段。</x-t><x-t lang="en">Fast mode applies your look directly to an image already processed by iOS for instant capture and saving. Because there is no raw file, it skips the RAW development step.</x-t></p>
+      </details>
     </div>
   </section>
 
@@ -327,6 +404,10 @@
     zh.textContent = '已複製'; en.textContent = 'Copied';
     setTimeout(() => { zh.textContent = oldZh; en.textContent = oldEn; }, 1400);
   }));
+  if (location.hash === '#learn-more') {
+    const first = document.querySelector('#learn-more details');
+    if (first) first.open = true;
+  }
 </script>
 </body>
 </html>
