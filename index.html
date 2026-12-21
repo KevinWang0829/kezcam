@@ -78,19 +78,15 @@
     header nav a.hide-sm { display: none; }
   }
 
-  /* Original scroll-driven #expose Hero with parallax folio exit */
-  #expose { height: 162svh; position: relative; z-index: 1; padding: 0; }
+  /* Original scroll-driven #expose Hero with pinned sideways-exit parallax */
+  #expose { height: 260svh; position: relative; z-index: 1; padding: 0; }
   .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; background: var(--canvas); }
   .stage-parallax { position: absolute; inset: 0; will-change: transform, opacity; transform-origin: center center; }
   #shot { position: absolute; top: 87svh; }
   .page-sheet {
-    position: relative; z-index: 2; background: var(--canvas);
-    border-top: 1px solid var(--hairline);
-    box-shadow: 0 -20px 56px rgba(0, 0, 0, 0.06);
-    margin-top: -12svh;
-  }
-  @media (prefers-color-scheme: dark) {
-    .page-sheet { box-shadow: 0 -20px 56px rgba(0, 0, 0, 0.42); }
+    position: relative; z-index: 2; background: transparent;
+    border-top: 0; box-shadow: none;
+    margin-top: -72svh;
   }
   .print, .frame, .shade, .intro { position: absolute; inset: 0; }
   .print, .frame, .frame img { transform-origin: 0 0; will-change: transform; }
@@ -372,6 +368,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .prints button, .frame img.alt, .phone-shot img { transition: none; }
+    #expose { height: 188svh; }
     .stage-parallax { transform: none !important; opacity: 1 !important; }
     .page-sheet { margin-top: 0; box-shadow: none; }
   }
@@ -731,17 +728,20 @@
       legend.style.pointerEvents = ready > 0.5 ? 'auto' : 'none';
       if (ready) legend.style.transform = `translateY(${(y + foot / 2) * (1 - t)}px)`;
     }
-    const exit = reduced.matches ? 0 : clamp((scrollY - h * 0.87) / (h * 0.75));
+    const exit = reduced.matches ? 0 : clamp((scrollY - h * 1.12) / (h * 0.48));
     if (exit !== lastExit) {
       lastExit = exit;
       if (reduced.matches) {
         stageParallax.style.transform = '';
         stageParallax.style.opacity = '1';
       } else {
-        stageParallax.style.transform = `translate3d(0, ${(-exit * h * 0.14).toFixed(1)}px, 0) scale(${(1 - exit * 0.035).toFixed(4)})`;
-        stageParallax.style.opacity = String((1 - exit * 0.45).toFixed(3));
+        const ex = ease(exit);
+        stageParallax.style.transform = `translate3d(${(ex * w * 0.92).toFixed(1)}px, ${(-ex * 24).toFixed(1)}px, 0) rotate(${(ex * 6.5).toFixed(2)}deg)`;
+        stageParallax.style.opacity = String((1 - Math.pow(ex, 2.2)).toFixed(3));
       }
     }
+    const ready = ease(clamp((t - 0.68) / 0.32));
+    legend.style.pointerEvents = ready > 0.5 && exit <= 0.05 ? 'auto' : 'none';
   }
 
   measure();
