@@ -25,7 +25,7 @@ jobs:
         run: |
           mkdir -p _site
           cp .nojekyll index.html _site/
-          cp -R assets privacy _site/
+          cp -R assets privacy lookcreator _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
