@@ -25,6 +25,7 @@
     --secondary: #666666;
     --quiet: #888888;
     --hairline: rgba(17, 17, 17, 0.12);
+    --border: rgba(17, 17, 17, 0.14);
     --chip: rgba(17, 17, 17, 0.06);
     --ease: cubic-bezier(0.32, 0.72, 0, 1);
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
@@ -39,12 +40,14 @@
       --secondary: #9a9a9a;
       --quiet: #6e6e6e;
       --hairline: rgba(237, 237, 237, 0.14);
+      --border: rgba(237, 237, 237, 0.18);
       --chip: rgba(237, 237, 237, 0.08);
     }
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--canvas); color: var(--ink); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html, body { background: var(--canvas); color: var(--ink); -webkit-font-smoothing: antialiased; }
   a, button { font: inherit; color: inherit; background: none; border: 0; text-decoration: none; cursor: pointer; }
   img { display: block; max-width: 100%; height: auto; }
   code { font-family: "SF Mono", ui-monospace, Menlo, monospace; }
@@ -57,46 +60,68 @@
 
   .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 32px; }
   @media (max-width: 640px) { .wrap { padding: 0 20px; } }
-  #tour, #looks, #share, #creator, #faq { scroll-margin-top: 84px; }
+  #tour, #looks, #share, #creator, #faq { scroll-margin-top: 48px; }
 
-  /* Header */
-  header {
-    position: sticky; top: 0; z-index: 20;
-    background: color-mix(in srgb, var(--canvas) 88%, transparent);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--hairline);
-  }
-  header .wrap {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    height: 64px;
-  }
-  .brand {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
-  }
-  .brand img { width: 24px; height: 24px; border-radius: 6px; }
-  .nav { display: flex; align-items: center; gap: 20px; font-size: 13px; color: var(--secondary); }
-  .nav a.link:hover { color: var(--ink); }
-  .nav a.creator-link { color: var(--ink); font-weight: 500; }
-  @media (max-width: 640px) {
-    .nav { gap: 14px; }
-    .nav a.hide-sm { display: none; }
+  /* Original transparent header floating over #expose */
+  header { position: absolute; inset: 0 0 auto; z-index: 5; }
+  header, .intro { --ink: #fff; --canvas: #111; --on-ink: #111; --quiet: #fffd; --secondary: #fffe; color: #fff; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; min-height: 44px; white-space: nowrap; }
+  .brand picture { display: flex; }
+  .brand img { width: 26px; height: 26px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.22); }
+  header nav { display: flex; align-items: center; gap: 20px; font-size: 13px; color: var(--quiet); }
+  header nav a { min-height: 44px; display: flex; align-items: center; white-space: nowrap; }
+  header nav a:hover { color: #fff; }
+  header nav a.creator-link { color: #fff; font-weight: 500; }
+  @media (max-width: 720px) {
+    header nav { gap: 14px; }
+    header nav a.hide-sm { display: none; }
   }
 
-  /* Buttons */
+  /* Original scroll-driven #expose Hero */
+  #expose { height: 192svh; position: relative; padding: 0; }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; background: var(--canvas); }
+  #shot { position: absolute; top: 87svh; }
+  .print, .frame, .shade, .intro { position: absolute; inset: 0; }
+  .print, .frame, .frame img { transform-origin: 0 0; will-change: transform; }
+  .print { background: #fff; border: 1px solid #e4e4e4; }
+  .frame { overflow: hidden; }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-position: 62% 41%; }
+  .shade { background: linear-gradient(0deg, #070807a6, transparent 67%, #12181136), linear-gradient(90deg, #0c120f48, transparent 62%); }
+  .intro { background: none; pointer-events: none; }
+  .hero { display: flex; height: 100%; align-items: flex-end; padding-bottom: max(72px, 13svh); }
+  .hero h1 { font-size: clamp(30px, 3.9vw, 46px); line-height: 1.18; font-weight: 600; letter-spacing: -0.015em; }
+  .hero .lede { font-size: 17px; line-height: 1.7; color: var(--secondary); margin-top: 20px; max-width: 30em; }
+  .hero .actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0; margin-top: 56px; }
+  .ink-btn {
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 28px; background: var(--ink); color: var(--on-ink);
+    border-radius: 22px; font-size: 15px; font-weight: 500; pointer-events: auto;
+  }
+  .ink-btn .perch { position: absolute; top: -42px; left: calc(22% - 28px); pointer-events: none; }
+  .soon { font-size: 13px; color: var(--quiet); margin-top: 14px; }
+  .legend { position: absolute; display: flex; align-items: center; justify-content: space-between; color: #777; font-size: 13px; opacity: 0; pointer-events: none; }
+  @media (max-width: 860px) {
+    .frame img { object-position: 59% 40%; }
+    .hero { padding-bottom: 12svh; }
+  }
+  @media (max-height: 540px) {
+    .hero { padding-bottom: 32px; }
+    .hero .lede, .hero .soon { display: none; }
+    .hero h1 { font-size: 30px; }
+  }
+
+  /* Buttons (below hero) */
   .btn-ink, .btn-outline {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     height: 44px; padding: 0 24px; border-radius: 999px;
     font-size: 14px; font-weight: 500; white-space: nowrap;
-    transition: opacity 160ms var(--ease), border-color 160ms var(--ease), background 160ms var(--ease);
+    transition: opacity 160ms var(--ease), border-color 160ms var(--ease);
   }
   .btn-ink { background: var(--ink); color: var(--on-ink); }
   .btn-ink:hover { opacity: 0.86; }
   .btn-outline { border: 1px solid var(--hairline); color: var(--ink); }
   .btn-outline:hover { border-color: var(--ink); }
-  .btn-sm { height: 32px; padding: 0 14px; font-size: 13px; }
-  .meta { font-size: 13px; color: var(--quiet); }
   .text-link {
     font-size: 14px; color: var(--secondary);
     text-decoration: underline; text-underline-offset: 4px;
@@ -105,59 +130,22 @@
   }
   .text-link:hover { color: var(--ink); text-decoration-color: var(--ink); }
 
-  /* Hero */
-  .hero {
-    padding: 84px 0 48px;
-    text-align: center;
-    display: flex; flex-direction: column; align-items: center; gap: 22px;
+  /* Shared Quiet Ink editorial sections */
+  .section { padding: 80px 0; border-top: 1px solid var(--hairline); }
+  .section.first-section { border-top: 0; }
+  .section-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+    margin-bottom: 40px; flex-wrap: wrap;
   }
-  .hero h1 {
-    font-size: 50px; line-height: 1.12; font-weight: 600; letter-spacing: -0.032em;
-    max-width: 680px;
-  }
-  .hero .lead {
-    font-size: 17px; line-height: 1.65; color: var(--secondary);
-    max-width: 540px;
-  }
-  .hero-actions {
-    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px;
-    margin-top: 6px;
-  }
+  .section h2 { font-size: 28px; line-height: 1.22; font-weight: 600; letter-spacing: -0.025em; }
+  .section .sub { font-size: 15px; line-height: 1.65; color: var(--secondary); max-width: 480px; }
   @media (max-width: 640px) {
-    .hero { padding: 52px 0 32px; gap: 18px; }
-    .hero h1 { font-size: 34px; }
-    .hero .lead { font-size: 15px; }
+    .section { padding: 52px 0; }
+    .section h2 { font-size: 24px; }
+    .section-head { margin-bottom: 28px; }
   }
 
-  /* Hero print comparison */
-  .print-showcase { padding-bottom: 84px; }
-  .print-frame {
-    position: relative;
-    overflow: hidden;
-    border-radius: 14px;
-    border: 1px solid var(--hairline);
-    background: var(--surface);
-    aspect-ratio: 4 / 3;
-    max-height: 680px;
-    width: 100%;
-    cursor: zoom-in;
-  }
-  .print-frame img {
-    width: 100%; height: 100%; object-fit: cover;
-    transition: opacity 280ms var(--ease);
-  }
-  .print-frame img.alt {
-    position: absolute; inset: 0; opacity: 0;
-  }
-  .print-frame.show-clean img.alt { opacity: 1; }
-  .print-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding-top: 14px; flex-wrap: wrap;
-  }
-  .print-caption { font-size: 13px; color: var(--quiet); }
-  .seg {
-    display: inline-flex; align-items: center; gap: 4px;
-  }
+  .seg { display: inline-flex; align-items: center; gap: 4px; }
   .seg button {
     height: 30px; padding: 0 14px; border-radius: 999px;
     font-size: 13px; color: var(--secondary);
@@ -165,31 +153,6 @@
   }
   .seg button:hover { color: var(--ink); }
   .seg button[aria-pressed="true"] { background: var(--chip); color: var(--ink); font-weight: 500; }
-  @media (max-width: 640px) {
-    .print-showcase { padding-bottom: 56px; }
-    .print-frame { border-radius: 10px; }
-  }
-
-  /* Section shared layout */
-  .section {
-    padding: 80px 0;
-    border-top: 1px solid var(--hairline);
-  }
-  .section-head {
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
-    margin-bottom: 40px; flex-wrap: wrap;
-  }
-  .section h2 {
-    font-size: 28px; line-height: 1.22; font-weight: 600; letter-spacing: -0.025em;
-  }
-  .section .sub {
-    font-size: 15px; line-height: 1.65; color: var(--secondary); max-width: 480px;
-  }
-  @media (max-width: 640px) {
-    .section { padding: 52px 0; }
-    .section h2 { font-size: 24px; }
-    .section-head { margin-bottom: 28px; }
-  }
 
   /* App Tour */
   .tour {
@@ -238,7 +201,7 @@
     align-items: start;
   }
   .look-row:last-child { padding-bottom: 0; }
-  .look-info { display: flex; align-items: flex-start; gap: 14px; position: sticky; top: 88px; }
+  .look-info { display: flex; align-items: flex-start; gap: 14px; position: sticky; top: 40px; }
   .look-info svg { flex: none; margin-top: 2px; }
   .look-info h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
   .look-info p { font-size: 14px; line-height: 1.55; color: var(--secondary); margin-top: 4px; }
@@ -355,6 +318,8 @@
     font-size: 22px; display: grid; place-items: center;
   }
   dialog button:hover { background: rgba(255, 255, 255, 0.24); }
+  body:has(dialog[open]) { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -367,45 +332,42 @@
       </picture>
       <span>kez cam</span>
     </a>
-    <nav class="nav">
-      <a class="link hide-sm" href="#tour"><x-t lang="zh-Hant">功能</x-t><x-t lang="en">Tour</x-t></a>
-      <a class="link hide-sm" href="#looks"><x-t lang="zh-Hant">風格</x-t><x-t lang="en">Looks</x-t></a>
-      <a class="link hide-sm" href="#share"><x-t lang="zh-Hant">分享</x-t><x-t lang="en">Share</x-t></a>
-      <a class="link creator-link" href="./lookcreator/">Look Creator</a>
+    <nav>
+      <a class="hide-sm" href="#tour"><x-t lang="zh-Hant">功能</x-t><x-t lang="en">Tour</x-t></a>
+      <a class="hide-sm" href="#looks"><x-t lang="zh-Hant">風格</x-t><x-t lang="en">Looks</x-t></a>
+      <a class="hide-sm" href="#share"><x-t lang="zh-Hant">分享</x-t><x-t lang="en">Share</x-t></a>
+      <a class="creator-link" href="./lookcreator/">Look Creator</a>
       <button class="lang-btn" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <h1><x-t lang="zh-Hant">按下快門，<br>就是成品。</x-t><x-t lang="en">Press the shutter,<br>it’s developed.</x-t></h1>
-    <p class="lead">
-      <x-t lang="zh-Hant">底片、CCD、拍立得的質感，拍的當下就沖好。照片照時間與地點整理成旅程，全部只留在你的 iPhone 上。</x-t>
-      <x-t lang="en">Film, CCD and instant looks, developed the moment you shoot. Photos gather into trips by time and place, and stay on your iPhone.</x-t>
-    </p>
-    <div class="hero-actions">
-      <a class="btn-ink" href="#looks"><x-t lang="zh-Hant">看看實拍</x-t><x-t lang="en">See photos</x-t></a>
-      <a class="btn-outline" href="./lookcreator/"><x-t lang="zh-Hant">Kez Look Creator</x-t><x-t lang="en">Kez Look Creator</x-t></a>
+<section id="expose">
+  <div class="stage">
+    <div class="print"></div>
+    <div class="frame">
+      <img src="assets/zermatt-sea.jpg" fetchpriority="high" alt="策馬特・海鹽" data-en-alt="Zermatt, Sea Salt">
+      <div class="shade"></div>
     </div>
-    <span class="meta"><x-t lang="zh-Hant">即將在 App Store 推出 · 沒有帳號，沒有廣告</x-t><x-t lang="en">Coming soon to the App Store · No account, no ads</x-t></span>
-  </section>
-
-  <section class="print-showcase">
-    <div class="print-frame" id="hero-print" role="button" tabindex="0" aria-label="策馬特實拍對比" data-en-aria-label="Zermatt sample comparison">
-      <img class="main-img" src="assets/zermatt-sea.jpg" fetchpriority="high" alt="策馬特・海鹽" data-en-alt="Zermatt, Sea Salt">
-      <img class="alt" src="assets/zermatt-clean.jpg" alt="策馬特・原色" data-en-alt="Zermatt, Clean">
-    </div>
-    <div class="print-bar">
-      <span class="print-caption">Zermatt, Switzerland · <span id="hero-look-label"><x-t lang="zh-Hant">海鹽</x-t><x-t lang="en">Sea Salt</x-t></span></span>
-      <div class="seg" role="group" aria-label="比較風格">
-        <button type="button" data-hero-look="sea" aria-pressed="true"><x-t lang="zh-Hant">海鹽</x-t><x-t lang="en">Sea Salt</x-t></button>
-        <button type="button" data-hero-look="clean" aria-pressed="false"><x-t lang="zh-Hant">原色</x-t><x-t lang="en">Clean</x-t></button>
+    <div class="legend">Zermatt, Switzerland <span><x-t lang="zh-Hant">海鹽</x-t><x-t lang="en">Sea Salt</x-t></span></div>
+    <div class="intro">
+      <div class="wrap hero">
+        <div class="copy">
+          <h1><x-t lang="zh-Hant">按下快門，</x-t><x-t lang="en">Press the shutter,</x-t><br><x-t lang="zh-Hant">就是成品</x-t><x-t lang="en">it’s developed.</x-t></h1>
+          <p class="lede"><x-t lang="zh-Hant">底片、CCD、拍立得的質感，拍的當下就沖好。照片會照時間和地點整理成旅程。</x-t><x-t lang="en">Film, CCD and instant looks, developed as you shoot. Photos gather into trips by time and place.</x-t></p>
+          <div class="actions">
+            <a class="ink-btn" href="#shot"><svg class="hand-friend perch" data-friend="cat" data-seed="kez-look-tab" data-size="56"></svg><x-t lang="zh-Hant">按下快門</x-t><x-t lang="en">Take a shot</x-t></a>
+            <small class="soon"><x-t lang="zh-Hant">即將在 App Store 推出</x-t><x-t lang="en">Coming soon to the App Store</x-t></small>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+  <div id="shot" tabindex="-1" aria-label="策馬特" data-en-aria-label="Zermatt"></div>
+</section>
 
-  <section class="section tour" id="tour">
+<main class="wrap">
+  <section class="section first-section tour" id="tour">
     <div>
       <h2><x-t lang="zh-Hant">從按下快門，<br>到記住一趟旅行</x-t><x-t lang="en">From one shot<br>to a whole trip</x-t></h2>
       <div class="tour-steps" id="steps">
@@ -625,18 +587,62 @@
   const $ = s => document.querySelector(s);
   const all = s => [...document.querySelectorAll(s)];
 
-  // Hero Sea Salt / Clean toggle
-  const heroPrint = $('#hero-print');
-  const heroButtons = all('[data-hero-look]');
-  const heroLabel = $('#hero-look-label');
-  function setHeroLook(key) {
-    const isClean = key === 'clean';
-    heroPrint.classList.toggle('show-clean', isClean);
-    heroButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.heroLook === key)));
-    heroLabel.querySelector('[lang="zh-Hant"]').textContent = isClean ? '原色' : '海鹽';
-    heroLabel.querySelector('[lang="en"]').textContent = isClean ? 'Clean' : 'Sea Salt';
+  // Original scroll-driven #expose Hero print transform
+  const stage = $('.stage'), sheet = $('.print'), frame = $('.frame'), photo = $('.frame img');
+  const intro = $('.intro'), shade = $('.shade'), legend = $('.legend');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const ease = x => x * x * (3 - 2 * x);
+  let geom, scheduled = false, last = -1;
+
+  function measure() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h || (geom?.w === w && geom.h === h)) return;
+    const edge = Math.min(19, w * 0.025, h * 0.024);
+    const foot = Math.min(74, Math.max(45, w * 0.06), h * 0.13);
+    const width = Math.min(w * 0.85 - 2 * edge, (h * 0.81 - edge - foot) * 4 / 3, 970);
+    const x = (w - width) / 2 - edge, y = (h - width * 0.75 - foot - edge) / 2;
+    const [px, py] = getComputedStyle(photo).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+    const full = Math.max(w, h * 4 / 3);
+    geom = { w, h, x, y, edge, foot, width, px, py, full };
+    photo.style.width = full + 'px';
+    photo.style.height = full * 0.75 + 'px';
+    Object.assign(legend.style, { left: x + edge + 'px', bottom: y + 'px', width: width + 'px', height: foot + 'px' });
+    last = -1;
+    paint();
   }
-  heroButtons.forEach(b => b.addEventListener('click', () => setHeroLook(b.dataset.heroLook)));
+
+  function paint() {
+    scheduled = false;
+    const { w, h, x, y, edge, foot, width, px, py, full } = geom;
+    const p = clamp(scrollY / (h * 0.87 - 1)), t = reduced.matches ? Number(p > 0.52) : ease(p);
+    if (t === last) return;
+    last = t;
+    const fw = w + (width - w) * t, fh = h + (width * 0.75 - h) * t;
+    const sx = fw / w, sy = fh / h, cover = Math.max(fw, fh * 4 / 3);
+    sheet.style.transform = `matrix(${1 - 2 * x * t / w},0,0,${1 - 2 * y * t / h},${x * t},${y * t})`;
+    frame.style.transform = `matrix(${sx},0,0,${sy},${(x + edge) * t},${(y + edge) * t})`;
+    photo.style.transform = `matrix(${cover / (full * sx)},0,0,${cover / (full * sy)},${(fw - cover) * px / sx},${(fh - cover * 0.75) * py / sy})`;
+    intro.style.opacity = shade.style.opacity = 1 - ease(clamp(t * 2.6));
+    if (intro.inert !== (t > 0.38)) intro.inert = t > 0.38;
+    const ready = ease(clamp((t - 0.68) / 0.32));
+    legend.style.opacity = ready;
+    if (ready) legend.style.transform = `translateY(${(y + foot / 2) * (1 - t)}px)`;
+  }
+
+  measure();
+  new ResizeObserver(measure).observe(stage);
+  function schedule() { if (!scheduled) { scheduled = true; requestAnimationFrame(paint); } }
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) addEventListener('scroll', schedule, { passive: true });
+    else removeEventListener('scroll', schedule);
+    schedule();
+  }).observe(stage);
+  reduced.addEventListener('change', schedule);
+  addEventListener('pageshow', schedule);
+  $('.ink-btn').addEventListener('click', () => {
+    if (!reduced.matches) frame.animate([{ opacity: 1 }, { opacity: 0.36, offset: 0.17 }, { opacity: 1 }], { duration: 340 });
+  });
 
   // Tour switcher
   const tourButtons = all('#steps .tour-step');
@@ -659,24 +665,12 @@
   // Lightbox zoom
   const modal = $('#lightbox');
   const modalImg = modal.querySelector('img');
-  function openZoom(src, alt) {
-    modalImg.src = src;
-    modalImg.alt = alt || '';
-    modal.showModal();
-  }
   document.addEventListener('click', e => {
     const btn = e.target.closest('.zoom');
     if (btn) {
       const pic = btn.querySelector('img');
-      if (pic) openZoom(pic.currentSrc || pic.src, pic.alt);
+      if (pic) { modalImg.src = pic.currentSrc || pic.src; modalImg.alt = pic.alt || ''; modal.showModal(); }
     }
-  });
-  heroPrint.addEventListener('click', () => {
-    const isClean = heroPrint.classList.contains('show-clean');
-    openZoom(isClean ? 'assets/zermatt-clean.jpg' : 'assets/zermatt-sea.jpg', isClean ? '策馬特・原色' : '策馬特・海鹽');
-  });
-  heroPrint.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); heroPrint.click(); }
   });
   modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('button')) modal.close(); });
 </script>
