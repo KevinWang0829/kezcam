@@ -87,6 +87,8 @@
   .print { background: #fff; border: 1px solid #e4e4e4; }
   .frame { overflow: hidden; }
   .frame img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-position: 62% 41%; }
+  .frame img.alt { opacity: 0; transition: opacity 280ms var(--ease); }
+  .frame.show-clean img.alt { opacity: 1; }
   .shade { background: linear-gradient(0deg, #070807a6, transparent 67%, #12181136), linear-gradient(90deg, #0c120f48, transparent 62%); }
   .intro { background: none; pointer-events: none; }
   .hero { display: flex; height: 100%; align-items: flex-end; padding-bottom: max(72px, 13svh); }
@@ -100,7 +102,17 @@
   }
   .ink-btn .perch { position: absolute; top: -42px; left: calc(22% - 28px); pointer-events: none; }
   .soon { font-size: 13px; color: var(--quiet); margin-top: 14px; }
-  .legend { position: absolute; display: flex; align-items: center; justify-content: space-between; color: #777; font-size: 13px; opacity: 0; pointer-events: none; }
+  .legend {
+    position: absolute; display: flex; align-items: center; justify-content: space-between;
+    color: #666; font-size: 13px; opacity: 0; pointer-events: none; gap: 12px;
+  }
+  .legend .hero-toggle { display: inline-flex; align-items: center; gap: 8px; }
+  .legend .hero-toggle button {
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; color: #888;
+    transition: background 160ms var(--ease), color 160ms var(--ease);
+  }
+  .legend .hero-toggle button:hover { color: #111; }
+  .legend .hero-toggle button[aria-pressed="true"] { background: rgba(17,17,17,0.08); color: #111; font-weight: 500; }
   @media (max-width: 860px) {
     .frame img { object-position: 59% 40%; }
     .hero { padding-bottom: 12svh; }
@@ -186,7 +198,8 @@
     cursor: zoom-in;
     touch-action: pan-y;
   }
-  .phone-shot img { width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; }
+  .phone-shot img { width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; transition: opacity 180ms var(--ease); }
+  .phone-shot img.fading { opacity: 0.25; }
   @media (max-width: 820px) {
     .tour { grid-template-columns: 1fr; gap: 36px; }
     .phone-shot { max-width: 280px; border-radius: 30px; }
@@ -209,7 +222,10 @@
     display: flex; gap: 12px; overflow-x: auto;
     scrollbar-width: none; padding-bottom: 4px;
     -webkit-overflow-scrolling: touch;
+    cursor: grab;
   }
+  .strip.dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+  .strip.dragging button { cursor: grabbing; }
   .strip::-webkit-scrollbar { display: none; }
   .strip button {
     flex: none; border-radius: 10px; overflow: hidden;
@@ -224,26 +240,38 @@
     .strip img { height: 196px; }
   }
 
-  /* Share */
+  /* Share — stacked rotatable card deck */
   .share {
-    display: grid; grid-template-columns: minmax(0, 1fr) 400px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     gap: 56px; align-items: center;
   }
   .share p { font-size: 15px; line-height: 1.7; color: var(--secondary); margin-top: 14px; max-width: 460px; }
   .share .seg { margin-top: 24px; }
-  .share-stage { display: flex; justify-content: center; }
-  .share-shot {
-    border-radius: 14px; overflow: hidden;
-    border: 1px solid var(--hairline);
-    background: var(--surface);
-    cursor: zoom-in;
-    max-width: 340px; width: 100%;
-    touch-action: pan-y;
+  .prints {
+    display: grid; place-items: center; min-width: 0;
+    padding: 52px 24px; overflow: clip; touch-action: pan-y;
   }
-  .share-shot img { width: 100%; max-height: 460px; object-fit: cover; }
+  .prints button {
+    grid-area: 1 / 1; min-width: 0;
+    transition: transform 0.56s cubic-bezier(0.23, 0.86, 0.25, 1.09), opacity 0.4s var(--ease);
+    cursor: pointer; line-height: 0;
+  }
+  .prints img {
+    display: block; max-width: 100%; object-fit: contain;
+    height: min(38vw, 450px);
+    box-shadow: 0 0 0 1px rgba(136,136,136,0.22), 0 8px 24px rgba(0,0,0,0.08);
+    border-radius: 6px;
+  }
+  .prints button:last-child img { box-shadow: none; }
+  .prints [data-depth="0"] { z-index: 3; transform: rotate(3deg); cursor: zoom-in; }
+  .prints [data-depth="1"] { z-index: 2; transform: translate(-18%, -1%) rotate(-10deg) scale(0.92); opacity: 0.92; }
+  .prints [data-depth="2"] { z-index: 1; transform: translate(19%, 2%) rotate(12deg) scale(0.88); opacity: 0.86; }
+  .prints [data-depth="1"]:hover { transform: translate(-20%, -3%) rotate(-9deg) scale(0.94); opacity: 1; }
+  .prints [data-depth="2"]:hover { transform: translate(21%, 0%) rotate(11deg) scale(0.9); opacity: 1; }
   @media (max-width: 820px) {
-    .share { grid-template-columns: 1fr; gap: 32px; }
-    .share-shot { max-width: 300px; }
+    .share { grid-template-columns: 1fr; gap: 24px; }
+    .prints { padding: 36px 12px; }
+    .prints img { height: min(82vw, 420px); }
   }
 
   /* Look Creator Spotlight */
@@ -305,21 +333,36 @@
   footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
   footer nav a:hover { color: var(--ink); }
 
-  /* Lightbox dialog */
+  /* Lightbox dialog with group browsing */
   dialog {
     margin: auto; border: 0; padding: 0; background: transparent;
     max-width: min(92vw, 1100px); max-height: 90vh; overflow: visible;
+    color: #fff;
   }
-  dialog::backdrop { background: rgba(10, 10, 10, 0.82); backdrop-filter: blur(8px); }
-  dialog img { max-width: 92vw; max-height: 86vh; border-radius: 10px; object-fit: contain; }
-  dialog button {
+  dialog::backdrop { background: rgba(10, 10, 10, 0.86); backdrop-filter: blur(10px); }
+  dialog .lb-wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; touch-action: pan-y; }
+  dialog img { max-width: 90vw; max-height: 82vh; border-radius: 10px; object-fit: contain; transition: opacity 160ms var(--ease); }
+  dialog .lb-close {
     position: fixed; top: 20px; right: 24px; width: 40px; height: 40px;
     border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #fff;
     font-size: 22px; display: grid; place-items: center;
   }
-  dialog button:hover { background: rgba(255, 255, 255, 0.24); }
+  dialog .lb-close:hover { background: rgba(255, 255, 255, 0.24); }
+  dialog .lb-nav {
+    position: fixed; top: 50%; transform: translateY(-50%); width: 44px; height: 44px;
+    border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #fff;
+    font-size: 26px; display: grid; place-items: center; line-height: 1;
+  }
+  dialog .lb-nav:hover { background: rgba(255, 255, 255, 0.26); }
+  dialog .lb-prev { left: 20px; }
+  dialog .lb-next { right: 20px; }
+  dialog .lb-meta { font-size: 13px; color: rgba(255, 255, 255, 0.72); }
+  dialog [hidden] { display: none !important; }
   body:has(dialog[open]) { overflow: hidden; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .prints button, .frame img.alt, .phone-shot img { transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -345,11 +388,18 @@
 <section id="expose">
   <div class="stage">
     <div class="print"></div>
-    <div class="frame">
+    <div class="frame" id="hero-frame">
       <img src="assets/zermatt-sea.jpg" fetchpriority="high" alt="策馬特・海鹽" data-en-alt="Zermatt, Sea Salt">
+      <img class="alt" src="assets/zermatt-clean.jpg" alt="策馬特・原色" data-en-alt="Zermatt, Clean">
       <div class="shade"></div>
     </div>
-    <div class="legend">Zermatt, Switzerland <span><x-t lang="zh-Hant">海鹽</x-t><x-t lang="en">Sea Salt</x-t></span></div>
+    <div class="legend">
+      <span>Zermatt, Switzerland</span>
+      <span class="hero-toggle" role="group" aria-label="比較風格">
+        <button type="button" data-hero-look="sea" aria-pressed="true"><x-t lang="zh-Hant">海鹽</x-t><x-t lang="en">Sea Salt</x-t></button>
+        <button type="button" data-hero-look="clean" aria-pressed="false"><x-t lang="zh-Hant">原色</x-t><x-t lang="en">Clean</x-t></button>
+      </span>
+    </div>
     <div class="intro">
       <div class="wrap hero">
         <div class="copy">
@@ -507,15 +557,15 @@
       <h2><x-t lang="zh-Hant">一張照片，<br>或一整趟旅程</x-t><x-t lang="en">A single photo,<br>or a whole trip</x-t></h2>
       <p><x-t lang="zh-Hant">把一張照片做成限時動態，或把前後兩張也留在透明底片條上。旅行回來，挑幾張散貼成一張旅程卡。</x-t><x-t lang="en">Frame a shot for Stories or keep the frames on either side in a transparent film strip. After a trip, make a collage of your favourite stops.</x-t></p>
       <div class="seg" id="share-tabs" role="group" aria-label="分享樣式">
-        <button type="button" aria-pressed="true" data-img="assets/trip.png"><x-t lang="zh-Hant">旅程散貼</x-t><x-t lang="en">Trip collage</x-t></button>
-        <button type="button" aria-pressed="false" data-img="assets/journalStory.jpg"><x-t lang="zh-Hant">單張限動</x-t><x-t lang="en">Story</x-t></button>
-        <button type="button" aria-pressed="false" data-img="assets/filmStrip.png"><x-t lang="zh-Hant">底片條</x-t><x-t lang="en">Film strip</x-t></button>
+        <button type="button" aria-pressed="true"><x-t lang="zh-Hant">旅程散貼</x-t><x-t lang="en">Trip collage</x-t></button>
+        <button type="button" aria-pressed="false"><x-t lang="zh-Hant">單張限動</x-t><x-t lang="en">Story</x-t></button>
+        <button type="button" aria-pressed="false"><x-t lang="zh-Hant">底片條</x-t><x-t lang="en">Film strip</x-t></button>
       </div>
     </div>
-    <div class="share-stage">
-      <button class="share-shot zoom" type="button">
-        <img id="share-img" src="assets/trip.png" alt="旅程散貼" data-en-alt="Trip collage" loading="lazy" decoding="async">
-      </button>
+    <div class="prints" id="prints-deck">
+      <button type="button" data-depth="0"><img loading="lazy" decoding="async" src="assets/trip.png" alt="旅程散貼" data-en-alt="Trip collage"></button>
+      <button type="button" data-depth="1"><img loading="lazy" decoding="async" src="assets/journalStory.jpg" alt="單張限動" data-en-alt="Story"></button>
+      <button type="button" data-depth="2"><img loading="lazy" decoding="async" src="assets/filmStrip.png" alt="底片條" data-en-alt="Film strip"></button>
     </div>
   </section>
 
@@ -578,8 +628,13 @@
 </footer>
 
 <dialog id="lightbox">
-  <button type="button" aria-label="Close">×</button>
-  <img src="assets/icon.png" alt="">
+  <button class="lb-close" type="button" aria-label="Close">×</button>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous" hidden>‹</button>
+  <div class="lb-wrap">
+    <img src="assets/icon.png" alt="">
+    <span class="lb-meta" id="lb-meta" hidden></span>
+  </div>
+  <button class="lb-nav lb-next" type="button" aria-label="Next" hidden>›</button>
 </dialog>
 
 <script src="./lookcreator/hand.js"></script>
@@ -587,13 +642,42 @@
   const $ = s => document.querySelector(s);
   const all = s => [...document.querySelectorAll(s)];
 
-  // Original scroll-driven #expose Hero print transform
-  const stage = $('.stage'), sheet = $('.print'), frame = $('.frame'), photo = $('.frame img');
+  // Shared swipe helper
+  function swipe(node, change) {
+    let start;
+    node.addEventListener('pointerdown', e => { if (e.isPrimary) start = [e.clientX, e.clientY]; });
+    node.addEventListener('pointercancel', () => start = null);
+    node.addEventListener('pointerup', e => {
+      if (!start) return;
+      const dx = e.clientX - start[0], dy = e.clientY - start[1];
+      start = null;
+      if (Math.abs(dx) > Math.max(32, Math.abs(dy) * 1.4)) {
+        const stop = ev => ev.stopPropagation();
+        node.addEventListener('click', stop, { capture: true, once: true });
+        setTimeout(() => node.removeEventListener('click', stop, true), 350);
+        change(dx < 0 ? 1 : -1);
+      }
+    });
+    node.ondragstart = () => false;
+  }
+
+  // Original scroll-driven #expose Hero print transform + Sea Salt / Clean toggle
+  const stage = $('.stage'), sheet = $('.print'), frame = $('#hero-frame');
+  const heroPhotos = all('#hero-frame img');
+  const photo = heroPhotos[0];
   const intro = $('.intro'), shade = $('.shade'), legend = $('.legend');
+  const heroButtons = all('[data-hero-look]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = x => Math.max(0, Math.min(1, x));
   const ease = x => x * x * (3 - 2 * x);
   let geom, scheduled = false, last = -1;
+
+  function setHeroLook(key) {
+    const isClean = key === 'clean';
+    frame.classList.toggle('show-clean', isClean);
+    heroButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.heroLook === key)));
+  }
+  heroButtons.forEach(b => b.addEventListener('click', () => setHeroLook(b.dataset.heroLook)));
 
   function measure() {
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -605,8 +689,7 @@
     const [px, py] = getComputedStyle(photo).objectPosition.split(' ').map(v => parseFloat(v) / 100);
     const full = Math.max(w, h * 4 / 3);
     geom = { w, h, x, y, edge, foot, width, px, py, full };
-    photo.style.width = full + 'px';
-    photo.style.height = full * 0.75 + 'px';
+    heroPhotos.forEach(img => { img.style.width = full + 'px'; img.style.height = full * 0.75 + 'px'; });
     Object.assign(legend.style, { left: x + edge + 'px', bottom: y + 'px', width: width + 'px', height: foot + 'px' });
     last = -1;
     paint();
@@ -620,13 +703,15 @@
     last = t;
     const fw = w + (width - w) * t, fh = h + (width * 0.75 - h) * t;
     const sx = fw / w, sy = fh / h, cover = Math.max(fw, fh * 4 / 3);
+    const imgMatrix = `matrix(${cover / (full * sx)},0,0,${cover / (full * sy)},${(fw - cover) * px / sx},${(fh - cover * 0.75) * py / sy})`;
     sheet.style.transform = `matrix(${1 - 2 * x * t / w},0,0,${1 - 2 * y * t / h},${x * t},${y * t})`;
     frame.style.transform = `matrix(${sx},0,0,${sy},${(x + edge) * t},${(y + edge) * t})`;
-    photo.style.transform = `matrix(${cover / (full * sx)},0,0,${cover / (full * sy)},${(fw - cover) * px / sx},${(fh - cover * 0.75) * py / sy})`;
+    heroPhotos.forEach(img => { img.style.transform = imgMatrix; });
     intro.style.opacity = shade.style.opacity = 1 - ease(clamp(t * 2.6));
     if (intro.inert !== (t > 0.38)) intro.inert = t > 0.38;
     const ready = ease(clamp((t - 0.68) / 0.32));
     legend.style.opacity = ready;
+    legend.style.pointerEvents = ready > 0.5 ? 'auto' : 'none';
     if (ready) legend.style.transform = `translateY(${(y + foot / 2) * (1 - t)}px)`;
   }
 
@@ -644,35 +729,130 @@
     if (!reduced.matches) frame.animate([{ opacity: 1 }, { opacity: 0.36, offset: 0.17 }, { opacity: 1 }], { duration: 340 });
   });
 
-  // Tour switcher
+  // Tour switcher + swipeable phone preview
   const tourButtons = all('#steps .tour-step');
   const tourImg = $('#tour-img');
-  tourButtons.forEach(btn => btn.addEventListener('click', () => {
-    tourButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    tourImg.src = btn.dataset.img;
-    tourImg.alt = btn.querySelector('b [lang="zh-Hant"]').textContent;
-  }));
+  let tourIndex = 0;
+  function selectTour(i) {
+    tourIndex = (i + tourButtons.length) % tourButtons.length;
+    const btn = tourButtons[tourIndex];
+    tourButtons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === tourIndex)));
+    if (tourImg.src !== btn.dataset.img && !tourImg.getAttribute('src').endsWith(btn.dataset.img)) {
+      tourImg.classList.add('fading');
+      setTimeout(() => {
+        tourImg.src = btn.dataset.img;
+        tourImg.alt = btn.querySelector('b [lang="zh-Hant"]').textContent;
+        tourImg.classList.remove('fading');
+      }, 90);
+    }
+  }
+  tourButtons.forEach((btn, i) => btn.addEventListener('click', () => selectTour(i)));
+  swipe($('#tour-zoom'), delta => selectTour(tourIndex + delta));
 
-  // Share switcher
+  // Share stacked rotatable card deck
   const shareButtons = all('#share-tabs button');
-  const shareImg = $('#share-img');
-  shareButtons.forEach(btn => btn.addEventListener('click', () => {
-    shareButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    shareImg.src = btn.dataset.img;
-    shareImg.alt = btn.querySelector('[lang="zh-Hant"]').textContent;
+  const printCards = all('#prints-deck button');
+  let printIndex = 0;
+  function selectPrint(i) {
+    printIndex = (i + printCards.length) % printCards.length;
+    shareButtons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === printIndex)));
+    printCards.forEach((card, k) => {
+      card.dataset.depth = String((k - printIndex + printCards.length) % printCards.length);
+    });
+  }
+  shareButtons.forEach((btn, i) => btn.addEventListener('click', () => selectPrint(i)));
+  printCards.forEach((card, i) => card.addEventListener('click', () => {
+    if (card.dataset.depth === '0') {
+      const pic = card.querySelector('img');
+      if (pic) openLightbox([{ src: pic.currentSrc || pic.src, alt: pic.alt }], 0);
+    } else {
+      selectPrint(i);
+    }
   }));
+  swipe($('#prints-deck'), delta => selectPrint(printIndex + delta));
 
-  // Lightbox zoom
+  // Desktop drag-to-scroll on look photo strips
+  all('.strip').forEach(strip => {
+    let down = false, startX = 0, scrollLeft = 0, moved = false;
+    strip.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; startX = e.clientX; scrollLeft = strip.scrollLeft;
+    });
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) {
+        if (!moved) strip.classList.add('dragging');
+        moved = true;
+        strip.scrollLeft = scrollLeft - dx;
+      }
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false;
+      strip.classList.remove('dragging');
+      if (moved) {
+        const stop = ev => ev.stopPropagation();
+        strip.addEventListener('click', stop, { capture: true, once: true });
+        setTimeout(() => strip.removeEventListener('click', stop, true), 50);
+      }
+    });
+  });
+
+  // Lightbox with group browsing (buttons, keyboard arrows, horizontal swipe)
   const modal = $('#lightbox');
   const modalImg = modal.querySelector('img');
+  const prevBtn = modal.querySelector('.lb-prev');
+  const nextBtn = modal.querySelector('.lb-next');
+  const metaEl = $('#lb-meta');
+  let lbItems = [], lbIndex = 0;
+
+  function renderLightbox() {
+    const item = lbItems[lbIndex];
+    if (!item) return;
+    modalImg.src = item.src;
+    modalImg.alt = item.alt || '';
+    const multi = lbItems.length > 1;
+    prevBtn.hidden = !multi;
+    nextBtn.hidden = !multi;
+    metaEl.hidden = !multi;
+    if (multi) metaEl.textContent = `${lbIndex + 1} / ${lbItems.length}`;
+  }
+  function openLightbox(items, startIndex = 0) {
+    lbItems = items;
+    lbIndex = startIndex;
+    renderLightbox();
+    if (!modal.open) modal.showModal();
+  }
+  function stepLightbox(delta) {
+    if (lbItems.length < 2) return;
+    lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
+    renderLightbox();
+  }
+  prevBtn.addEventListener('click', () => stepLightbox(-1));
+  nextBtn.addEventListener('click', () => stepLightbox(1));
+  modal.querySelector('.lb-close').addEventListener('click', () => modal.close());
+  modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+  addEventListener('keydown', e => {
+    if (!modal.open) return;
+    if (e.key === 'ArrowLeft') stepLightbox(-1);
+    else if (e.key === 'ArrowRight') stepLightbox(1);
+  });
+  swipe(modal.querySelector('.lb-wrap'), delta => stepLightbox(delta));
+
   document.addEventListener('click', e => {
     const btn = e.target.closest('.zoom');
-    if (btn) {
+    if (!btn) return;
+    const strip = btn.closest('.strip');
+    if (strip) {
+      const imgs = [...strip.querySelectorAll('img')];
+      const idx = imgs.indexOf(btn.querySelector('img'));
+      openLightbox(imgs.map(im => ({ src: im.currentSrc || im.src, alt: im.alt })), Math.max(0, idx));
+    } else {
       const pic = btn.querySelector('img');
-      if (pic) { modalImg.src = pic.currentSrc || pic.src; modalImg.alt = pic.alt || ''; modal.showModal(); }
+      if (pic) openLightbox([{ src: pic.currentSrc || pic.src, alt: pic.alt }], 0);
     }
   });
-  modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('button')) modal.close(); });
 </script>
 </body>
 </html>
