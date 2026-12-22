@@ -34,6 +34,7 @@ button.shot { cursor: zoom-in; }
 .walk-end p { margin-top: 10px; }
 #walk-scene path { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
 #walk-cat { cursor: pointer; pointer-events: auto; }
-#walk-cat .b { fill: var(--canvas); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-#walk-cat .n { fill: none; }
+.kez-cat-frame path { fill: none; stroke: var(--ink); stroke-width: var(--pen); stroke-linejoin: round; stroke-linecap: round; }
+.kez-cat-frame .s { fill: var(--canvas); stroke-width: calc(var(--pen) * 2); paint-order: stroke; }
+.kez-cat-frame .e { fill: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .shot * { transition: none; } .shot.flash::after { display: none; } }

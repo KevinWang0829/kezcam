@@ -33,10 +33,16 @@
     ['M4560 330Q4600 312 4690 306Q4712 306 4704 318Q4660 330 4572 340ZM4640 316L4606 282M4628 326L4600 362M4572 334L4552 308', 4380],
     ['M5700 786L5850 610L5900 640L6010 440L6050 402L6092 470L6130 520L6190 600L6240 580L6400 796M6010 440L6030 500L6052 470L6070 520L6092 470', 5450]].map(([d, x]) => draw(d, x));
 
-  // 貓：腳底在 (0,0)，面向右。
-  const leg = (x, y, c) => `<g class="leg" data-c="${c}" data-x="${x}" data-y="${y}"><path class="b" d="M-2.9 -3.5V${-y - 2.6}Q-2.9 ${-y} .1 ${-y}T3.1 ${-y - 2.6}V-3.5"/></g>`;
-  cat.innerHTML = `<rect x="-50" y="-60" width="100" height="66" fill="transparent"/><path class="b n" id="walk-tail"/>${leg(-11, -13, 1)}${leg(9.5, -13, 0)}<path class="b" d="${smooth([[-25,-13],[-28,-22],[-21,-29],[-4,-31],[13,-31],[17,-37],[18.5,-48.5],[25,-43],[32,-43.2],[38.5,-49],[40,-38],[41.5,-29],[36,-22],[27,-20],[22,-13.5],[8,-11.5],[-12,-11],[-25,-13]])}"/>${leg(-21, -14.5, 0)}${leg(19.5, -14.5, 1)}<circle cx="25.5" cy="-33" r="1.5" class="ink-fill"/><circle cx="35" cy="-33" r="1.5" class="ink-fill"/><path class="b n" d="M28.5 -28.8Q30.2 -26.8 31.8 -28.8"/>`;
-  const legs = [...cat.querySelectorAll('.leg')], tail = $('walk-tail');
+  // 貓：每個姿勢一組圖，一次只顯示一張。腳底在 (0,0)，原圖面向左。
+  const NS = 'http://www.w3.org/2000/svg', poses = {};
+  const touch = document.createElementNS(NS, 'rect'); for (const [k, v] of Object.entries({ x: -30, y: -36, width: 60, height: 42, fill: 'transparent' })) touch.setAttribute(k, v);
+  cat.append(touch);
+  for (const name of ['walk0', 'walk1', 'walk2', 'walk3', 'walk4', 'walk5', 'walk6', 'walk7', 'stand', 'crouch', 'leap1', 'land', 'sit0', 'sit1', 'sit2', 'sit3']) {
+    const g = KezCat.frame(name); g.setAttribute('transform', 'translate(-24 -40)'); g.style.display = 'none'; cat.append(g); poses[name] = g;
+  }
+  let pose = '';
+  const show = name => { if (name === pose) return; if (pose) poses[pose].style.display = 'none'; poses[name].style.display = ''; pose = name; };
+  const STRIDE = 1.23, QUICK = 34; // 每張圖走幾格；最快每秒換幾張，再快腳會糊成一團
 
   // 照片：快走到了才下載。
   const stops = [...view.querySelectorAll('.walk-stop')].map((el, i) => ({ ...STOPS[i], el, i, shot: el.querySelector('.shot'), pic: el.querySelector('.pic'), img: el.querySelector('img'), words: el.querySelector('.words'), fog: -1, on: null }));
@@ -60,7 +66,7 @@
     return { x: END, i: 4, hold: 0, out: ease(clamp(p / OUT)) };
   }
 
-  let W = 0, H = 0, top = 0, cur = -1, old = null, step = 0, face = 1, hop = 0, hv = 0, still = 99, awake = false, seen = true;
+  let W = 0, H = 0, top = 0, cur = -1, old = null, step = 0, face = 1, hop = 0, hv = 0, still = 99, ready = 0, landed = 0, last = 0, awake = false, seen = true;
   const size = () => { W = view.clientWidth; H = view.clientHeight; top = walk.getBoundingClientRect().top + scrollY; cur = cur < 0 ? clamp((scrollY - top) / (walk.offsetHeight - H)) : cur; wake(); };
   function wake() { if (!awake && seen && W) { awake = true; requestAnimationFrame(frame); } }
 
@@ -69,7 +75,8 @@
     cur += (goal - cur) * (calm.matches ? 1 : .14); if (Math.abs(goal - cur) < 2e-5) cur = goal;
     const wide = W > 760, k = H / 1000, left = W / k * (wide ? .34 : .3), start = Math.min(300, left);
     const { x, i: here, hold, out } = plan(cur, start), dx = old === null ? 0 : x - old; old = x;
-    step += dx * .05; if (Math.abs(dx) > .4) { face = dx > 0 ? 1 : -1; still = 0; } else still++;
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    if (Math.abs(dx) > .4) { face = dx > 0 ? 1 : -1; still = 0; } else still++;
 
     const s1 = Math.min(W * .94, 1240) / LEN, s = lerp(k, s1, out), tx = lerp(-Math.max(0, x - left) * k, (W - LEN * s1) / 2, out), ty = lerp(0, H * (wide ? .72 : .66) - 860 * s1, out);
     const X = v => v * s + tx, Y = v => v * s + ty;
@@ -98,18 +105,22 @@
       if (fog !== p.fog) { p.fog = fog; p.pic.style.setProperty('--fog', fog.toFixed(3)); }
     }
 
-    hv -= hop > 0 || hv > 0 ? .62 : 0; hop = Math.max(0, hop + hv); if (!hop && hv < 0) hv = 0;
-    const cs = lerp(Math.max(1.35, 1.9 * k), .55, out), go = clamp(1 - still / 12), sway = calm.matches ? 0 : Math.sin(now / 420) * 3;
-    cat.setAttribute('transform', `translate(${X(x)} ${Y(gy) - hop * cs - Math.abs(Math.sin(step)) * 1.6 * go}) scale(${cs * face} ${cs})`);
-    for (const l of legs) { const c = +l.dataset.c, a = hop ? (l.dataset.x < 0 ? 28 : -28) : Math.sin(step + c * Math.PI) * 28 * go; l.setAttribute('transform', `translate(${l.dataset.x} ${l.dataset.y}) rotate(${-a})`); }
-    tail.setAttribute('d', `M-25 -20Q-35 -20 ${-37 + sway * .3} -31Q${-38 + sway} -42 ${-31 + sway} -46`);
+    const u = lerp(Math.max(2.1, 3 * k), .95, out);
+    step += Math.min(Math.abs(dx) * s / (u * STRIDE), QUICK * dt);
+    // 點一下：蹲、跳、落地
+    if (ready && !--ready) hv = 5.4;
+    if (hop > 0 || hv > 0) { hv -= .37; hop = Math.max(0, hop + hv); if (!hop) { hv = 0; landed = 9; } } else if (landed) landed--;
+    show(ready ? 'crouch' : hop ? 'leap1' : landed ? 'land' : still < 6 ? 'walk' + Math.floor(step) % 8
+      : still < 26 ? 'stand' : calm.matches ? 'sit0' : now % 4600 < 130 ? 'sit3' : ['sit0', 'sit1', 'sit0', 'sit2'][Math.floor(now / 420) % 4]);
+    cat.setAttribute('transform', `translate(${X(x)} ${Y(gy) - hop * u * .62}) scale(${-u * face} ${u})`);
+    cat.style.setProperty('--pen', (out > .5 ? 1.3 : 1.8) / u);
     $('walk-end').style.opacity = clamp(out * 2 - 1);
 
     // 離開畫面就停；減少動態時，畫完就停
-    if (seen && !(calm.matches && cur === goal && !hop)) requestAnimationFrame(frame); else awake = false;
+    if (seen && !(calm.matches && cur === goal && still > 26 && !hop && !ready && !landed)) requestAnimationFrame(frame); else awake = false;
   }
 
-  cat.addEventListener('click', () => { if (!hop) hv = 9; wake(); });
+  cat.addEventListener('click', () => { if (!hop && !ready && !landed) ready = 6; wake(); });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(view);
   new ResizeObserver(size).observe(view);
   addEventListener('scroll', wake, { passive: true }); addEventListener('load', size);
