@@ -8,6 +8,7 @@
 .walk-open { width: min(86vw, 640px); }
 .walk-open h1 { font-size: clamp(34px, min(7.4svh, 10.4vw), 72px); line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; }
 .walk-open p { margin-top: 16px; max-width: 30em; }
+.walk-open .beta-link { margin-top: 24px; }
 .walk-open .soon { display: block; margin-top: 14px; font-size: 13px; color: var(--quiet); }
 .walk-stop { display: grid; gap: 14px; width: var(--w); }
 .walk-stop .words { width: max(100%, min(300px, 80vw)); }
