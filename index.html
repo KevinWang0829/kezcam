@@ -14,6 +14,8 @@
 <link rel="icon" href="assets/icon-dark.png" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="stylesheet" href="assets/lang.css">
+<link rel="stylesheet" href="assets/walk.css">
+<link rel="preload" as="image" type="image/webp" href="assets/walk/hill.webp" fetchpriority="low">
 <script src="assets/lang.js"></script>
 <style>
   :root {
@@ -62,71 +64,18 @@
   @media (max-width: 640px) { .wrap { padding: 0 20px; } }
   #tour, #looks, #share, #creator, #faq { scroll-margin-top: 48px; }
 
-  /* Original transparent header floating over #expose */
   header { position: absolute; inset: 0 0 auto; z-index: 5; }
-  header, .intro { --ink: #fff; --canvas: #111; --on-ink: #111; --quiet: #fffd; --secondary: #fffe; color: #fff; }
   header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
   .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; min-height: 44px; white-space: nowrap; }
   .brand picture { display: flex; }
-  .brand img { width: 26px; height: 26px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.22); }
+  .brand img { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--border); }
   header nav { display: flex; align-items: center; gap: 20px; font-size: 13px; color: var(--quiet); }
   header nav a { min-height: 44px; display: flex; align-items: center; white-space: nowrap; }
-  header nav a:hover { color: #fff; }
-  header nav a.creator-link { color: #fff; font-weight: 500; }
+  header nav a:hover { color: var(--ink); }
+  header nav a.creator-link { color: var(--ink); font-weight: 500; }
   @media (max-width: 720px) {
     header nav { gap: 14px; }
     header nav a.hide-sm { display: none; }
-  }
-
-  /* Original scroll-driven #expose Hero with pinned sideways-exit parallax */
-  #expose { height: 260svh; position: relative; z-index: 1; padding: 0; }
-  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; background: var(--canvas); }
-  .stage-parallax { position: absolute; inset: 0; will-change: transform, opacity; transform-origin: center center; }
-  #shot { position: absolute; top: 87svh; }
-  .page-sheet {
-    position: relative; z-index: 2; background: transparent;
-    border-top: 0; box-shadow: none;
-    margin-top: -72svh;
-  }
-  .print, .frame, .shade, .intro { position: absolute; inset: 0; }
-  .print, .frame, .frame img { transform-origin: 0 0; will-change: transform; }
-  .print { background: #fff; border: 1px solid #e4e4e4; }
-  .frame { overflow: hidden; }
-  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-position: 62% 41%; }
-  .frame img.alt { opacity: 0; transition: opacity 280ms var(--ease); }
-  .frame.show-clean img.alt { opacity: 1; }
-  .shade { background: linear-gradient(0deg, #070807a6, transparent 67%, #12181136), linear-gradient(90deg, #0c120f48, transparent 62%); }
-  .intro { background: none; pointer-events: none; }
-  .hero { display: flex; height: 100%; align-items: flex-end; padding-bottom: max(72px, 13svh); }
-  .hero h1 { font-size: clamp(30px, 3.9vw, 46px); line-height: 1.18; font-weight: 600; letter-spacing: -0.015em; }
-  .hero .lede { font-size: 17px; line-height: 1.7; color: var(--secondary); margin-top: 20px; max-width: 30em; }
-  .hero .actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0; margin-top: 56px; }
-  .ink-btn {
-    position: relative; display: inline-flex; align-items: center; justify-content: center;
-    min-height: 44px; padding: 0 28px; background: var(--ink); color: var(--on-ink);
-    border-radius: 22px; font-size: 15px; font-weight: 500; pointer-events: auto;
-  }
-  .ink-btn .perch { position: absolute; top: -42px; left: calc(22% - 28px); pointer-events: none; }
-  .soon { font-size: 13px; color: var(--quiet); margin-top: 14px; }
-  .legend {
-    position: absolute; display: flex; align-items: center; justify-content: space-between;
-    color: #666; font-size: 13px; opacity: 0; pointer-events: none; gap: 12px;
-  }
-  .legend .hero-toggle { display: inline-flex; align-items: center; gap: 8px; }
-  .legend .hero-toggle button {
-    padding: 4px 10px; border-radius: 999px; font-size: 12px; color: #888;
-    transition: background 160ms var(--ease), color 160ms var(--ease);
-  }
-  .legend .hero-toggle button:hover { color: #111; }
-  .legend .hero-toggle button[aria-pressed="true"] { background: rgba(17,17,17,0.08); color: #111; font-weight: 500; }
-  @media (max-width: 860px) {
-    .frame img { object-position: 59% 40%; }
-    .hero { padding-bottom: 12svh; }
-  }
-  @media (max-height: 540px) {
-    .hero { padding-bottom: 32px; }
-    .hero .lede, .hero .soon { display: none; }
-    .hero h1 { font-size: 30px; }
   }
 
   /* Buttons (below hero) */
@@ -367,10 +316,7 @@
   body:has(dialog[open]) { overflow: hidden; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .prints button, .frame img.alt, .phone-shot img { transition: none; }
-    #expose { height: 188svh; }
-    .stage-parallax { transform: none !important; opacity: 1 !important; }
-    .page-sheet { margin-top: 0; box-shadow: none; }
+    .prints button, .phone-shot img { transition: none; }
   }
 </style>
 </head>
@@ -394,67 +340,75 @@
   </div>
 </header>
 
-<section id="expose">
-  <div class="stage">
-    <div class="stage-parallax" id="stage-parallax">
-      <div class="print"></div>
-      <div class="frame" id="hero-frame">
-        <img src="assets/zermatt-sea.jpg" fetchpriority="high" alt="策馬特・海鹽" data-en-alt="Zermatt, Sea Salt">
-        <img class="alt" src="assets/zermatt-clean.jpg" alt="策馬特・原色" data-en-alt="Zermatt, Clean">
-        <div class="shade"></div>
-      </div>
-      <div class="legend">
-        <span>Zermatt, Switzerland</span>
-        <span class="hero-toggle" role="group" aria-label="比較風格">
-          <button type="button" data-hero-look="sea" aria-pressed="true"><x-t lang="zh-Hant">海鹽</x-t><x-t lang="en">Sea Salt</x-t></button>
-          <button type="button" data-hero-look="clean" aria-pressed="false"><x-t lang="zh-Hant">原色</x-t><x-t lang="en">Clean</x-t></button>
-        </span>
-      </div>
+<section class="walk" id="walk">
+  <div class="walk-view" id="walk-view">
+    <svg aria-hidden="true"><g id="walk-scene"></g></svg>
+    <div class="walk-at walk-open" id="walk-open">
+      <h1><x-t lang="zh-Hant">帶著相機，<br>走一趟</x-t><x-t lang="en">Take a camera,<br>go for a walk</x-t></h1>
+      <p><x-t lang="zh-Hant">底片、CCD、拍立得的質感，按下快門就是成品。</x-t><x-t lang="en">Film, CCD and instant looks, developed the moment you shoot.</x-t></p>
+      <small class="soon"><x-t lang="zh-Hant">即將在 App Store 推出</x-t><x-t lang="en">Coming soon to the App Store</x-t></small>
     </div>
-    <div class="intro">
-      <div class="wrap hero">
-        <div class="copy">
-          <h1><x-t lang="zh-Hant">按下快門，</x-t><x-t lang="en">Press the shutter,</x-t><br><x-t lang="zh-Hant">就是成品</x-t><x-t lang="en">it’s developed.</x-t></h1>
-          <p class="lede"><x-t lang="zh-Hant">底片、CCD、拍立得的質感，拍的當下就沖好。照片會照時間和地點整理成旅程。</x-t><x-t lang="en">Film, CCD and instant looks, developed as you shoot. Photos gather into trips by time and place.</x-t></p>
-          <div class="actions">
-            <a class="ink-btn" href="#shot"><svg class="hand-friend perch" data-friend="cat" data-seed="kez-look-tab" data-size="56"></svg><x-t lang="zh-Hant">按下快門</x-t><x-t lang="en">Take a shot</x-t></a>
-            <small class="soon"><x-t lang="zh-Hant">即將在 App Store 推出</x-t><x-t lang="en">Coming soon to the App Store</x-t></small>
-          </div>
-        </div>
-      </div>
+    <div class="walk-at walk-stop">
+      <button class="shot zoom" type="button" style="--a:4/3">
+        <span class="paper"><span class="pic"><img data-src="assets/walk/hill.webp" alt="山丘，用「原色」拍的照片" data-en-alt="Hillside, taken with Clean"><span class="fog"></span></span></span>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 18V2H18M82 2H98.5V17M98 82V98H83M17 98.5H2V82M46 50H54M50 46V54"/></svg>
+      </button>
+      <div class="words"><span class="walk-look"><svg class="hand-icon" data-category="phone" data-size="24"></svg><x-t lang="zh-Hant">原色</x-t><x-t lang="en">Clean</x-t></span><h2><x-t lang="zh-Hant">選一台相機帶出門</x-t><x-t lang="en">Pick a camera to bring</x-t></h2><p><x-t lang="zh-Hant">每種風格都是一台相機，有自己的顏色。</x-t><x-t lang="en">Every look is a camera with colours of its own.</x-t></p></div>
     </div>
+    <div class="walk-at walk-stop">
+      <button class="shot zoom" type="button" style="--a:3/4">
+        <span class="paper"><span class="pic"><img data-src="assets/walk/lake.webp" alt="布萊德湖，用「底片」拍的照片" data-en-alt="Lake Bled, taken with Film"><span class="fog"></span></span></span>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 18V2H18M82 2H98.5V17M98 82V98H83M17 98.5H2V82M46 50H54M50 46V54"/></svg>
+      </button>
+      <div class="words"><span class="walk-look"><svg class="hand-icon" data-category="canister" data-size="24"></svg><x-t lang="zh-Hant">底片</x-t><x-t lang="en">Film</x-t></span><h2><x-t lang="zh-Hant">按下快門，就沖好了</x-t><x-t lang="en">Press the shutter, it’s developed</x-t></h2><p><x-t lang="zh-Hant">不用修圖，拍到的就是成品。</x-t><x-t lang="en">No editing. What you shoot is the finished photo.</x-t></p></div>
+    </div>
+    <div class="walk-at walk-stop">
+      <button class="shot zoom" type="button" style="--a:4/3">
+        <span class="paper"><span class="pic"><img data-src="assets/walk/beach.webp" alt="海邊，用「CCD」拍的照片" data-en-alt="The beach, taken with CCD"><span class="fog"></span><span class="stamp"></span></span></span>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 18V2H18M82 2H98.5V17M98 82V98H83M17 98.5H2V82M46 50H54M50 46V54"/></svg>
+      </button>
+      <div class="words"><span class="walk-look"><svg class="hand-icon" data-category="compact" data-size="24"></svg><x-t lang="zh-Hant">CCD</x-t><x-t lang="en">CCD</x-t></span><h2><x-t lang="zh-Hant">順手印上日期</x-t><x-t lang="en">Stamp the date on it</x-t></h2><p><x-t lang="zh-Hant">像以前的相機那樣，留在照片一角。</x-t><x-t lang="en">Down in the corner, the way old cameras did.</x-t></p></div>
+    </div>
+    <div class="walk-at walk-stop">
+      <button class="shot zoom" type="button" style="--a:3/4">
+        <span class="paper"><span class="pic"><img data-src="assets/walk/river.webp" alt="河邊，用「午後」拍的照片" data-en-alt="By the river, taken with Afternoon"><span class="fog"></span></span></span>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 18V2H18M82 2H98.5V17M98 82V98H83M17 98.5H2V82M46 50H54M50 46V54"/></svg>
+      </button>
+      <div class="words"><span class="walk-look"><svg class="hand-icon" data-category="disposable" data-size="24"></svg><x-t lang="zh-Hant">午後</x-t><x-t lang="en">Afternoon</x-t></span><h2><x-t lang="zh-Hant">只留在你的 iPhone</x-t><x-t lang="en">It stays on your iPhone</x-t></h2><p><x-t lang="zh-Hant">不用註冊，也沒有人在後面看。</x-t><x-t lang="en">No account, and no one looking over your shoulder.</x-t></p></div>
+    </div>
+    <svg style="pointer-events:none" aria-hidden="true"><g id="walk-cat"></g></svg>
+    <div class="walk-end" id="walk-end"><h2><x-t lang="zh-Hant">一路上拍的，自己排成旅程</x-t><x-t lang="en">The day sorts itself into a trip</x-t></h2><p><x-t lang="zh-Hant">照時間和地點整理好，在手繪地圖上留下足跡。</x-t><x-t lang="en">Grouped by time and place, with footprints on a hand-drawn map.</x-t></p></div>
   </div>
-  <div id="shot" tabindex="-1" aria-label="策馬特" data-en-aria-label="Zermatt"></div>
 </section>
 
-<main class="page-sheet">
+<main>
 <div class="wrap">
   <section class="section first-section tour" id="tour">
     <div>
       <h2><x-t lang="zh-Hant">從按下快門，<br>到記住一趟旅行</x-t><x-t lang="en">From one shot<br>to a whole trip</x-t></h2>
       <div class="tour-steps" id="steps">
-        <button class="tour-step" type="button" aria-pressed="true" data-img="assets/camera.png">
+        <button class="tour-step" type="button" aria-pressed="true" data-img="assets/camera.webp">
           <span class="num">01</span>
           <div>
             <b><x-t lang="zh-Hant">相機</x-t><x-t lang="en">Camera</x-t></b>
             <p><x-t lang="zh-Hant">拍之前就能看到風格。想留下當天的日期，也能印在照片一角。</x-t><x-t lang="en">See the look before you shoot. Add a date stamp in the corner to remember the day.</x-t></p>
           </div>
         </button>
-        <button class="tour-step" type="button" aria-pressed="false" data-img="assets/shelf.png">
+        <button class="tour-step" type="button" aria-pressed="false" data-img="assets/shelf.webp">
           <span class="num">02</span>
           <div>
             <b><x-t lang="zh-Hant">風格架</x-t><x-t lang="en">Look shelf</x-t></b>
             <p><x-t lang="zh-Hant">翻翻每種風格的實拍樣張，點「使用」立刻開拍。常用的可以加星號，也能匯入自訂 <code>.kezlook</code>。</x-t><x-t lang="en">Browse sample shots and tap Use to start shooting. Star favourites, or import custom <code>.kezlook</code> files.</x-t></p>
           </div>
         </button>
-        <button class="tour-step" type="button" aria-pressed="false" data-img="assets/album.png">
+        <button class="tour-step" type="button" aria-pressed="false" data-img="assets/album.webp">
           <span class="num">03</span>
           <div>
             <b><x-t lang="zh-Hant">相簿</x-t><x-t lang="en">Gallery</x-t></b>
             <p><x-t lang="zh-Hant">按日期翻看照片。點開一張，就能查看用的風格、拍攝時間和曝光參數。</x-t><x-t lang="en">Browse by date. Open any shot to see its look, capture time and exposure settings.</x-t></p>
           </div>
         </button>
-        <button class="tour-step" type="button" aria-pressed="false" data-img="assets/map.png">
+        <button class="tour-step" type="button" aria-pressed="false" data-img="assets/map.webp">
           <span class="num">04</span>
           <div>
             <b><x-t lang="zh-Hant">地圖與旅程</x-t><x-t lang="en">Map &amp; trips</x-t></b>
@@ -465,7 +419,7 @@
     </div>
     <div class="tour-display">
       <button class="phone-shot zoom" type="button" id="tour-zoom">
-        <img id="tour-img" src="assets/camera.png" alt="相機" data-en-alt="Camera" loading="lazy" decoding="async">
+        <img id="tour-img" src="assets/camera.webp" alt="相機" data-en-alt="Camera" loading="lazy" decoding="async">
       </button>
     </div>
   </section>
@@ -485,10 +439,10 @@
           </div>
         </div>
         <div class="strip">
-          <button class="zoom" type="button"><img src="./assets/looks/f37d7e5f08e2.jpg" width="960" height="720" loading="lazy" decoding="async" alt="用「原色」拍的照片" data-en-alt="Photo taken with Clean"></button>
-          <button class="zoom" type="button"><img src="./assets/looks/aae43426db25.jpg" width="720" height="960" loading="lazy" decoding="async" alt="用「原色」拍的照片" data-en-alt="Photo taken with Clean"></button>
-          <button class="zoom" type="button"><img src="./assets/looks/f0df44b8df51.jpg" width="720" height="960" loading="lazy" decoding="async" alt="用「原色」拍的照片" data-en-alt="Photo taken with Clean"></button>
-          <button class="zoom" type="button"><img src="./assets/looks/b5b5902cdc56.jpg" width="960" height="720" loading="lazy" decoding="async" alt="用「原色」拍的照片" data-en-alt="Photo taken with Clean"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/f37d7e5f08e2.webp" width="960" height="720" loading="lazy" decoding="async" alt="用「原色」拍的照片" data-en-alt="Photo taken with Clean"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/aae43426db25.webp" width="720" height="960" loading="lazy" decoding="async" alt="用「原色」拍的照片" data-en-alt="Photo taken with Clean"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/f0df44b8df51.webp" width="720" height="960" loading="lazy" decoding="async" alt="用「原色」拍的照片" data-en-alt="Photo taken with Clean"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/b5b5902cdc56.webp" width="960" height="720" loading="lazy" decoding="async" alt="用「原色」拍的照片" data-en-alt="Photo taken with Clean"></button>
         </div>
       </article>
       <article class="look-row">
@@ -500,8 +454,8 @@
           </div>
         </div>
         <div class="strip">
-          <button class="zoom" type="button"><img src="./assets/looks/0cf01d8efed1.jpg" width="960" height="960" loading="lazy" decoding="async" alt="用「拍立得」拍的照片" data-en-alt="Photo taken with Instant"></button>
-          <button class="zoom" type="button"><img src="./assets/looks/434a7b1fce8e.jpg" width="960" height="960" loading="lazy" decoding="async" alt="用「拍立得」拍的照片" data-en-alt="Photo taken with Instant"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/0cf01d8efed1.webp" width="960" height="960" loading="lazy" decoding="async" alt="用「拍立得」拍的照片" data-en-alt="Photo taken with Instant"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/434a7b1fce8e.webp" width="960" height="960" loading="lazy" decoding="async" alt="用「拍立得」拍的照片" data-en-alt="Photo taken with Instant"></button>
         </div>
       </article>
       <article class="look-row">
@@ -513,9 +467,9 @@
           </div>
         </div>
         <div class="strip">
-          <button class="zoom" type="button"><img src="./assets/looks/96e0afaa1dd4.jpg" width="960" height="720" loading="lazy" decoding="async" alt="用「CCD」拍的照片" data-en-alt="Photo taken with CCD"></button>
-          <button class="zoom" type="button"><img src="./assets/looks/cf055dd10035.jpg" width="960" height="720" loading="lazy" decoding="async" alt="用「CCD」拍的照片" data-en-alt="Photo taken with CCD"></button>
-          <button class="zoom" type="button"><img src="./assets/looks/5b688356af0e.jpg" width="960" height="720" loading="lazy" decoding="async" alt="用「CCD」拍的照片" data-en-alt="Photo taken with CCD"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/96e0afaa1dd4.webp" width="960" height="720" loading="lazy" decoding="async" alt="用「CCD」拍的照片" data-en-alt="Photo taken with CCD"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/cf055dd10035.webp" width="960" height="720" loading="lazy" decoding="async" alt="用「CCD」拍的照片" data-en-alt="Photo taken with CCD"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/5b688356af0e.webp" width="960" height="720" loading="lazy" decoding="async" alt="用「CCD」拍的照片" data-en-alt="Photo taken with CCD"></button>
         </div>
       </article>
       <article class="look-row">
@@ -527,8 +481,8 @@
           </div>
         </div>
         <div class="strip">
-          <button class="zoom" type="button"><img src="./assets/looks/616a144969fd.jpg" width="720" height="960" loading="lazy" decoding="async" alt="用「底片」拍的照片" data-en-alt="Photo taken with Film"></button>
-          <button class="zoom" type="button"><img src="./assets/looks/00234da30f44.jpg" width="720" height="960" loading="lazy" decoding="async" alt="用「底片」拍的照片" data-en-alt="Photo taken with Film"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/616a144969fd.webp" width="720" height="960" loading="lazy" decoding="async" alt="用「底片」拍的照片" data-en-alt="Photo taken with Film"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/00234da30f44.webp" width="720" height="960" loading="lazy" decoding="async" alt="用「底片」拍的照片" data-en-alt="Photo taken with Film"></button>
         </div>
       </article>
       <article class="look-row">
@@ -540,10 +494,10 @@
           </div>
         </div>
         <div class="strip">
-          <button class="zoom" type="button"><img src="./assets/looks/4eaa66d91f04.jpg" width="720" height="960" loading="lazy" decoding="async" alt="用「午後」拍的照片" data-en-alt="Photo taken with Afternoon"></button>
-          <button class="zoom" type="button"><img src="./assets/looks/5b1845cc3375.jpg" width="720" height="960" loading="lazy" decoding="async" alt="用「午後」拍的照片" data-en-alt="Photo taken with Afternoon"></button>
-          <button class="zoom" type="button"><img src="./assets/looks/02da56f72801.jpg" width="720" height="960" loading="lazy" decoding="async" alt="用「午後」拍的照片" data-en-alt="Photo taken with Afternoon"></button>
-          <button class="zoom" type="button"><img src="./assets/looks/cc9a0931f453.jpg" width="960" height="720" loading="lazy" decoding="async" alt="用「午後」拍的照片" data-en-alt="Photo taken with Afternoon"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/4eaa66d91f04.webp" width="720" height="960" loading="lazy" decoding="async" alt="用「午後」拍的照片" data-en-alt="Photo taken with Afternoon"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/5b1845cc3375.webp" width="720" height="960" loading="lazy" decoding="async" alt="用「午後」拍的照片" data-en-alt="Photo taken with Afternoon"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/02da56f72801.webp" width="720" height="960" loading="lazy" decoding="async" alt="用「午後」拍的照片" data-en-alt="Photo taken with Afternoon"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/cc9a0931f453.webp" width="960" height="720" loading="lazy" decoding="async" alt="用「午後」拍的照片" data-en-alt="Photo taken with Afternoon"></button>
         </div>
       </article>
       <article class="look-row">
@@ -555,10 +509,10 @@
           </div>
         </div>
         <div class="strip">
-          <button class="zoom" type="button"><img src="./assets/looks/b8607a29958f.jpg" width="720" height="960" loading="lazy" decoding="async" alt="用「海鹽」拍的照片" data-en-alt="Photo taken with Sea Salt"></button>
-          <button class="zoom" type="button"><img src="./assets/looks/0a81fc63ad72.jpg" width="960" height="720" loading="lazy" decoding="async" alt="用「海鹽」拍的照片" data-en-alt="Photo taken with Sea Salt"></button>
-          <button class="zoom" type="button"><img src="./assets/looks/f2b1c60ace7d.jpg" width="960" height="720" loading="lazy" decoding="async" alt="用「海鹽」拍的照片" data-en-alt="Photo taken with Sea Salt"></button>
-          <button class="zoom" type="button"><img src="./assets/looks/c4810621f1ba.jpg" width="720" height="960" loading="lazy" decoding="async" alt="用「海鹽」拍的照片" data-en-alt="Photo taken with Sea Salt"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/b8607a29958f.webp" width="720" height="960" loading="lazy" decoding="async" alt="用「海鹽」拍的照片" data-en-alt="Photo taken with Sea Salt"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/0a81fc63ad72.webp" width="960" height="720" loading="lazy" decoding="async" alt="用「海鹽」拍的照片" data-en-alt="Photo taken with Sea Salt"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/f2b1c60ace7d.webp" width="960" height="720" loading="lazy" decoding="async" alt="用「海鹽」拍的照片" data-en-alt="Photo taken with Sea Salt"></button>
+          <button class="zoom" type="button"><img src="./assets/looks/c4810621f1ba.webp" width="720" height="960" loading="lazy" decoding="async" alt="用「海鹽」拍的照片" data-en-alt="Photo taken with Sea Salt"></button>
         </div>
       </article>
     </div>
@@ -575,9 +529,9 @@
       </div>
     </div>
     <div class="prints" id="prints-deck">
-      <button type="button" data-depth="0"><img loading="lazy" decoding="async" src="assets/trip.png" alt="旅程散貼" data-en-alt="Trip collage"></button>
-      <button type="button" data-depth="1"><img loading="lazy" decoding="async" src="assets/journalStory.jpg" alt="單張限動" data-en-alt="Story"></button>
-      <button type="button" data-depth="2"><img loading="lazy" decoding="async" src="assets/filmStrip.png" alt="底片條" data-en-alt="Film strip"></button>
+      <button type="button" data-depth="0"><img loading="lazy" decoding="async" src="assets/trip.webp" alt="旅程散貼" data-en-alt="Trip collage"></button>
+      <button type="button" data-depth="1"><img loading="lazy" decoding="async" src="assets/journalStory.webp" alt="單張限動" data-en-alt="Story"></button>
+      <button type="button" data-depth="2"><img loading="lazy" decoding="async" src="assets/filmStrip.webp" alt="底片條" data-en-alt="Film strip"></button>
     </div>
   </section>
 
@@ -593,7 +547,7 @@
       </div>
     </div>
     <a class="creator-shot-link" href="./lookcreator/">
-      <img src="./lookcreator/screenshot.jpg" alt="Kez Look Creator 主畫面截圖" data-en-alt="Kez Look Creator screenshot" width="1920" height="1251" loading="lazy" decoding="async">
+      <img src="./assets/lookcreator.webp" alt="Kez Look Creator 主畫面截圖" data-en-alt="Kez Look Creator screenshot" width="1440" height="905" loading="lazy" decoding="async">
     </a>
   </section>
 
@@ -650,6 +604,7 @@
   <button class="lb-nav lb-next" type="button" aria-label="Next" hidden>›</button>
 </dialog>
 
+<script src="./assets/walk.js"></script>
 <script src="./lookcreator/hand.js"></script>
 <script>
   const $ = s => document.querySelector(s);
@@ -674,90 +629,6 @@
     node.ondragstart = () => false;
   }
 
-  // Original scroll-driven #expose Hero print transform + Sea Salt / Clean toggle + parallax exit
-  const exposeSection = $('#expose');
-  const stage = $('.stage'), stageParallax = $('#stage-parallax'), sheet = $('.print'), frame = $('#hero-frame');
-  const heroPhotos = all('#hero-frame img');
-  const photo = heroPhotos[0];
-  const intro = $('.intro'), shade = $('.shade'), legend = $('.legend');
-  const heroButtons = all('[data-hero-look]');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp = x => Math.max(0, Math.min(1, x));
-  const ease = x => x * x * (3 - 2 * x);
-  let geom, scheduled = false, lastP = -1, lastExit = -1;
-
-  function setHeroLook(key) {
-    const isClean = key === 'clean';
-    frame.classList.toggle('show-clean', isClean);
-    heroButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.heroLook === key)));
-  }
-  heroButtons.forEach(b => b.addEventListener('click', () => setHeroLook(b.dataset.heroLook)));
-
-  function measure() {
-    const w = stage.clientWidth, h = stage.clientHeight;
-    if (!w || !h || (geom?.w === w && geom.h === h)) return;
-    const edge = Math.min(19, w * 0.025, h * 0.024);
-    const foot = Math.min(74, Math.max(45, w * 0.06), h * 0.13);
-    const width = Math.min(w * 0.85 - 2 * edge, (h * 0.81 - edge - foot) * 4 / 3, 970);
-    const x = (w - width) / 2 - edge, y = (h - width * 0.75 - foot - edge) / 2;
-    const [px, py] = getComputedStyle(photo).objectPosition.split(' ').map(v => parseFloat(v) / 100);
-    const full = Math.max(w, h * 4 / 3);
-    geom = { w, h, x, y, edge, foot, width, px, py, full };
-    heroPhotos.forEach(img => { img.style.width = full + 'px'; img.style.height = full * 0.75 + 'px'; });
-    Object.assign(legend.style, { left: x + edge + 'px', bottom: y + 'px', width: width + 'px', height: foot + 'px' });
-    lastP = -1; lastExit = -1;
-    paint();
-  }
-
-  function paint() {
-    scheduled = false;
-    const { w, h, x, y, edge, foot, width, px, py, full } = geom;
-    const p = clamp(scrollY / (h * 0.87 - 1)), t = reduced.matches ? Number(p > 0.52) : ease(p);
-    if (t !== lastP) {
-      lastP = t;
-      const fw = w + (width - w) * t, fh = h + (width * 0.75 - h) * t;
-      const sx = fw / w, sy = fh / h, cover = Math.max(fw, fh * 4 / 3);
-      const imgMatrix = `matrix(${cover / (full * sx)},0,0,${cover / (full * sy)},${(fw - cover) * px / sx},${(fh - cover * 0.75) * py / sy})`;
-      sheet.style.transform = `matrix(${1 - 2 * x * t / w},0,0,${1 - 2 * y * t / h},${x * t},${y * t})`;
-      frame.style.transform = `matrix(${sx},0,0,${sy},${(x + edge) * t},${(y + edge) * t})`;
-      heroPhotos.forEach(img => { img.style.transform = imgMatrix; });
-      intro.style.opacity = shade.style.opacity = 1 - ease(clamp(t * 2.6));
-      if (intro.inert !== (t > 0.38)) intro.inert = t > 0.38;
-      const ready = ease(clamp((t - 0.68) / 0.32));
-      legend.style.opacity = ready;
-      legend.style.pointerEvents = ready > 0.5 ? 'auto' : 'none';
-      if (ready) legend.style.transform = `translateY(${(y + foot / 2) * (1 - t)}px)`;
-    }
-    const exit = reduced.matches ? 0 : clamp((scrollY - h * 1.12) / (h * 0.48));
-    if (exit !== lastExit) {
-      lastExit = exit;
-      if (reduced.matches) {
-        stageParallax.style.transform = '';
-        stageParallax.style.opacity = '1';
-      } else {
-        const ex = ease(exit);
-        stageParallax.style.transform = `translate3d(${(ex * w * 0.92).toFixed(1)}px, ${(-ex * 24).toFixed(1)}px, 0) rotate(${(ex * 6.5).toFixed(2)}deg)`;
-        stageParallax.style.opacity = String((1 - Math.pow(ex, 2.2)).toFixed(3));
-      }
-    }
-    const ready = ease(clamp((t - 0.68) / 0.32));
-    legend.style.pointerEvents = ready > 0.5 && exit <= 0.05 ? 'auto' : 'none';
-  }
-
-  measure();
-  new ResizeObserver(measure).observe(stage);
-  function schedule() { if (!scheduled) { scheduled = true; requestAnimationFrame(paint); } }
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) addEventListener('scroll', schedule, { passive: true });
-    else removeEventListener('scroll', schedule);
-    schedule();
-  }).observe(exposeSection);
-  reduced.addEventListener('change', schedule);
-  addEventListener('pageshow', schedule);
-  $('.ink-btn').addEventListener('click', () => {
-    if (!reduced.matches) frame.animate([{ opacity: 1 }, { opacity: 0.36, offset: 0.17 }, { opacity: 1 }], { duration: 340 });
-  });
-
   // Tour switcher + swipeable phone preview
   const tourButtons = all('#steps .tour-step');
   const tourImg = $('#tour-img');
@@ -776,6 +647,8 @@
     }
   }
   tourButtons.forEach((btn, i) => btn.addEventListener('click', () => selectTour(i)));
+  // Fetch the other screens once the tour is on its way, so switching is instant
+  new IntersectionObserver((seen, watch) => { if (seen.some(e => e.isIntersecting)) { watch.disconnect(); tourButtons.forEach(b => { new Image().src = b.dataset.img; }); } }, { rootMargin: '400px' }).observe($('#tour'));
   swipe($('#tour-zoom'), delta => selectTour(tourIndex + delta));
 
   // Share stacked rotatable card deck
