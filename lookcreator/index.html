@@ -164,8 +164,8 @@
   .sample h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
   .sample-head p { font-size: 15px; line-height: 1.7; color: var(--secondary); max-width: 560px; }
   .sample-row, .sample-row > div { display: flex; gap: 8px; min-width: 0; }
-  .sample-row > div:first-child { flex: 2.667; }
-  .sample-row > div:last-child { flex: 2.083; }
+  .sample-row > div:first-child { flex: 1.5; }
+  .sample-row > div:last-child { flex: 1.5; }
   .sample-row img { display: block; min-width: 0; width: 0; height: auto; flex: 1.333; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
   .sample-row img.tall { flex: 0.75; aspect-ratio: 3 / 4; }
   @media (max-width: 720px) {
@@ -307,15 +307,15 @@
         <h2><x-t lang="zh-Hant">先試一個範例：正片</x-t><x-t lang="en">Try a sample: Positive</x-t></h2>
         <p><x-t lang="zh-Hant">黑的很黑，白的很白。用 iPhone 下載後，在 kez cam 的「我的風格」按「匯入 .kezlook」就能拍。</x-t><x-t lang="en">Black stays black, white stays white. Download it on your iPhone, then choose Import .kezlook inside My looks in kez cam.</x-t></p>
       </div>
-      <a class="btn-ink" href="./samples/kez-cam-positive.kezlook" download="kez-cam-positive.kezlook"><x-t lang="zh-Hant">下載範例（1.7 MB）</x-t><x-t lang="en">Download sample (1.7 MB)</x-t></a>
+      <a class="btn-ink" href="./samples/kez-cam-positive.kezlook" download="kez-cam-positive.kezlook"><x-t lang="zh-Hant">下載範例（1.9 MB）</x-t><x-t lang="en">Download sample (1.9 MB)</x-t></a>
     </div>
     <div class="sample-row">
       <div>
-        <img src="./samples/positive-1.webp" alt="正片：海邊的礁岩" data-en-alt="Positive: rocks by the sea" width="840" height="630" loading="lazy" decoding="async">
-        <img src="./samples/positive-2.webp" alt="正片：海岸與巨石" data-en-alt="Positive: a boulder on the coast" width="840" height="630" loading="lazy" decoding="async">
+        <img class="tall" src="./samples/positive-1.webp" alt="正片：逆光的街道與樹影" data-en-alt="Positive: a street and trees against the sun" width="630" height="840" loading="lazy" decoding="async">
+        <img class="tall" src="./samples/positive-2.webp" alt="正片：山腳下的芒草" data-en-alt="Positive: silvergrass below the hills" width="630" height="840" loading="lazy" decoding="async">
       </div>
       <div>
-        <img src="./samples/positive-3.webp" alt="正片：山與水面倒影" data-en-alt="Positive: a mountain and its reflection" width="840" height="630" loading="lazy" decoding="async">
+        <img class="tall" src="./samples/positive-3.webp" alt="正片：暗處的摺紙燈" data-en-alt="Positive: folded paper lamps in the dark" width="630" height="840" loading="lazy" decoding="async">
         <img class="tall" src="./samples/positive-4.webp" alt="正片：白色燈塔" data-en-alt="Positive: a white lighthouse" width="630" height="840" loading="lazy" decoding="async">
       </div>
     </div>
