@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-en="KezLook Creator for iPhone">KezLook Creator for iPhone</title>
+<meta name="description" content="在 iPhone 上做一款自己的風格：整面照片一起調，匯出 .kezlook 給 kez cam 拍。直接在這一頁試。" data-en-content="Make your own look on iPhone: grade a whole wall of photos at once and export a .kezlook for kez cam. Try it right on this page.">
+<meta property="og:title" content="KezLook Creator for iPhone">
+<meta property="og:description" content="整面照片，一起換風格。">
+<meta property="og:image" content="https://kevinwang0829.github.io/kezcam/lookcreator/lab/og-iphone.jpg">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../lab/icon.webp" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../lab/icon-dark.webp" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../../assets/lang.css">
+<link rel="stylesheet" href="../lab/base.css">
+<link rel="stylesheet" href="iphone.css">
+<link rel="modulepreload" href="../lab/wall.js"><link rel="modulepreload" href="../lab/darkroom.js"><link rel="modulepreload" href="../lab/session.js"><link rel="modulepreload" href="../lab/parts.js">
+<script src="../../assets/lang.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="KezLook Creator"><picture><source srcset="../lab/mark-dark.webp" media="(prefers-color-scheme: dark)"><img src="../lab/mark.webp" alt="" width="32" height="32"></picture><span>KezLook Creator</span></a>
+  <nav class="pages" aria-label="KezLook Creator"><a href="./" aria-current="page">iPhone</a><a href="../mac/">Mac</a></nav>
+  <nav class="side"><a href="../../">kez cam</a><button class="lang-btn" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="words-tile">
+      <h1><x-t lang="zh-Hant">整面照片，<br>一起換風格。</x-t><x-t lang="en">Restyle the<br>whole wall at once.</x-t></h1>
+      <div class="status"><span class="pill beta" aria-disabled="true"><x-t lang="zh-Hant">公測即將開放</x-t><x-t lang="en">Beta coming soon</x-t></span><a class="under" href="../mac/"><x-t lang="zh-Hant">先用 Mac 版</x-t><x-t lang="en">Use the Mac app now</x-t></a></div>
+    </div>
+    <div class="stage">
+      <div class="wall">
+        <svg class="cat" viewBox="0 0 60 50" aria-hidden="true"></svg>
+        <span class="hint" aria-hidden="true"><x-t lang="zh-Hant">按住看原樣</x-t><x-t lang="en">Hold for the original</x-t></span>
+      </div>
+      <div class="deck" role="group" aria-label="風格" data-en-aria-label="Looks"></div>
+    </div>
+    <div class="under-deck"><button class="pill begin" type="button"><x-t lang="zh-Hant">建立風格</x-t><x-t lang="en">New look</x-t></button></div>
+    <div class="tools-side">
+      <div class="tool-words"><button class="pill ink export" type="button"><x-t lang="zh-Hant">匯出 .kezlook</x-t><x-t lang="en">Export .kezlook</x-t></button></div>
+      <div class="tool-place"></div>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2><x-t lang="zh-Hant">手機裡，<br>有一間暗房。</x-t><x-t lang="en">A darkroom<br>in your phone.</x-t></h2>
+    <div class="phones">
+      <figure><div class="phone"><picture><source srcset="screens/home-dark.webp" media="(prefers-color-scheme: dark)"><img src="screens/home-light.webp" width="804" height="1748" loading="lazy" decoding="async" alt="KezLook Creator 的首頁：一整面照片，下面一排風格小卡" data-en-alt="KezLook Creator’s home: a wall of photos with a row of look cards below"></picture></div><figcaption><x-t lang="zh-Hant">換一款，整面一起變</x-t><x-t lang="en">Switch looks, the whole wall follows</x-t></figcaption></figure>
+      <figure><div class="phone"><picture><source srcset="screens/raw-dark.webp" media="(prefers-color-scheme: dark)"><img src="screens/raw-light.webp" width="804" height="1748" loading="lazy" decoding="async" alt="RAW 顯影：曝光、對比曲線、暗部提亮、高光" data-en-alt="RAW development with exposure, contrast curve, shadow lift and highlights"></picture></div><figcaption><x-t lang="zh-Hant">從 RAW 開始沖</x-t><x-t lang="en">Develop from the RAW</x-t></figcaption></figure>
+      <figure><div class="phone"><picture><source srcset="screens/curve-dark.webp" media="(prefers-color-scheme: dark)"><img src="screens/curve-light.webp" width="804" height="1748" loading="lazy" decoding="async" alt="曲線：全部、紅、綠、藍" data-en-alt="Curves for all, red, green and blue"></picture></div><figcaption><x-t lang="zh-Hant">曲線、單色、分色、顆粒</x-t><x-t lang="en">Curves, hues, split tone, grain</x-t></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="part share night">
+    <h2><x-t lang="zh-Hant">把<span class="its-name">海鹽</span><br>分享出去。</x-t><x-t lang="en">Share<br><span class="its-name">Sea Salt</span>.</x-t></h2>
+    <div class="cards" tabindex="0" role="group" aria-label="四種分享圖" data-en-aria-label="Four share pictures"></div>
+  </section>
+
+  <section class="part camera">
+    <div class="camera-words">
+      <h2><x-t lang="zh-Hant">放進 kez cam，<br>直接拍。</x-t><x-t lang="en">Put it in kez cam.<br>Go shoot.</x-t></h2>
+      <div class="camera-go">
+        <button class="long ink export" type="button"><x-t lang="zh-Hant">匯出這一款</x-t><x-t lang="en">Export this look</x-t></button>
+        <a class="long" href="https://testflight.apple.com/join/8w9UsVCP"><x-t lang="zh-Hant">取得 kez cam</x-t><x-t lang="en">Get kez cam</x-t></a>
+      </div>
+    </div>
+    <div class="slipping"><span class="its-print" aria-hidden="true"></span><div class="phone"><img src="../../assets/shelf.webp" width="900" height="1955" loading="lazy" decoding="async" alt="kez cam 的風格架" data-en-alt="The look shelf in kez cam"></div></div>
+  </section>
+
+  <section class="part facts">
+    <dl>
+      <div><dt><x-t lang="zh-Hant">原尺寸</x-t><x-t lang="en">Full size</x-t></dt><dd><x-t lang="zh-Hant">輸出照片不縮小，最高 4800 萬畫素。</x-t><x-t lang="en">Photos come out unscaled, up to 48 megapixels.</x-t></dd></div>
+      <div><dt>RAW</dt><dd><x-t lang="zh-Hant">在「照片」按分享，直接送進來。</x-t><x-t lang="en">Send one straight from the share sheet in Photos.</x-t></dd></div>
+      <div><dt><x-t lang="zh-Hant">只在手機上</x-t><x-t lang="en">On your phone</x-t></dt><dd><x-t lang="zh-Hant">不用帳號，照片不會離開手機。</x-t><x-t lang="en">No account. Your photos never leave it.</x-t></dd></div>
+      <div><dt>iOS 27</dt><dd><x-t lang="zh-Hant">iPhone，iOS 27 以上。</x-t><x-t lang="en">iPhone with iOS 27 or later. In Traditional Chinese for now.</x-t></dd></div>
+    </dl>
+  </section>
+
+  <section class="last">
+    <svg class="last-cat" viewBox="0 0 60 50" aria-hidden="true"></svg>
+    <span class="pill beta" aria-disabled="true"><x-t lang="zh-Hant">公測即將開放</x-t><x-t lang="en">Beta coming soon</x-t></span>
+  </section>
+</main>
+<footer>
+  <span>KezLook Creator</span>
+  <nav><a href="../mac/"><x-t lang="zh-Hant">Mac 版</x-t><x-t lang="en">For Mac</x-t></a><a href="../../">kez cam</a><a href="../../privacy/"><x-t lang="zh-Hant">隱私權政策</x-t><x-t lang="en">Privacy</x-t></a></nav>
+</footer>
+<script src="../../assets/cat.js"></script>
+<script src="../hand.js"></script>
+<script type="module" src="iphone.js"></script>
+</body>
+</html>

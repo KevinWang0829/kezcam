@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-en="KezLook Creator for Mac">KezLook Creator for Mac</title>
+<meta name="description" content="在 Mac 上做自己的風格：RAW 顯影、曲線、八色、分色、顆粒，匯出 .kezlook 給 kez cam 拍。免費，直接在這一頁試調。" data-en-content="Make your own look on a Mac: RAW development, curves, eight hues, split tone and grain, exported as a .kezlook for kez cam. Free. Try the grading right on this page.">
+<meta property="og:title" content="KezLook Creator for Mac">
+<meta property="og:description" content="把你喜歡的色調，做成自己的底片。">
+<meta property="og:image" content="https://kevinwang0829.github.io/kezcam/lookcreator/lab/og-mac.jpg">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../lab/icon.webp" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../lab/icon-dark.webp" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../../assets/lang.css">
+<link rel="stylesheet" href="../lab/base.css">
+<link rel="stylesheet" href="mac.css">
+<script src="../../assets/lang.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="KezLook Creator"><picture><source srcset="../lab/mark-dark.webp" media="(prefers-color-scheme: dark)"><img src="../lab/mark.webp" alt="" width="32" height="32"></picture><span>KezLook Creator</span></a>
+  <nav class="pages" aria-label="KezLook Creator"><a href="../iphone/">iPhone</a><a href="./" aria-current="page">Mac</a></nav>
+  <nav class="side"><a href="../../">kez cam</a><button class="lang-btn" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button></nav>
+</header>
+<main>
+  <section class="intro">
+    <h1><x-t lang="zh-Hant">把你喜歡的色調，<br>做成自己的底片。</x-t><x-t lang="en">Turn your favourite tones<br>into your own film.</x-t></h1>
+    <div class="get">
+      <a class="long ink download" href="https://github.com/KevinWang0829/kezcam/releases/download/look-creator-v1.0.1/Kez-Look-Creator-v1.0.1-macOS-arm64.zip"><x-t lang="zh-Hant">免費下載</x-t><x-t lang="en">Download free</x-t></a>
+      <button class="long ink beam" type="button" hidden><x-t lang="zh-Hant">把這頁傳到 Mac</x-t><x-t lang="en">Send this page to a Mac</x-t></button>
+      <span class="small"><x-t lang="zh-Hant">macOS 26 以上，Apple Silicon</x-t><x-t lang="en">macOS 26 or later, Apple silicon</x-t></span>
+    </div>
+    <button class="cord" type="button" aria-label="開燈、關燈" data-en-aria-label="Light on or off"><svg viewBox="0 0 24 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="ink-stroke" d="M12-120C12-40 12.700 46 11.900 176" fill="none" stroke-width="1.5" stroke-linecap="round"/><path class="ink-stroke paper-fill" d="M11.8 175.8c-3.2.9-5.6 6.700-5.900 11.500-.3 4.600 2.300 6.900 6.200 6.800 4-.1 6.300-2.600 5.900-7.100-.4-4.700-3.300-11.700-6.200-11.200Z" stroke-width="1.6" stroke-linejoin="round"/><path class="ink-stroke" d="M7.100 183.600c3 1 6.700 1 9.700-.1" fill="none" stroke-width="1.300" stroke-linecap="round"/></svg></button>
+    <svg class="house-cat" viewBox="0 0 60 50" aria-hidden="true"></svg>
+  </section>
+
+  <section class="window" aria-label="線上暗房" data-en-aria-label="Darkroom in the browser">
+    <div class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="bar-name"></span><button class="pill export" type="button"><x-t lang="zh-Hant">匯出 .kezlook</x-t><x-t lang="en">Export .kezlook</x-t></button></div>
+    <div class="looks" role="group" aria-label="風格" data-en-aria-label="Looks"></div>
+    <div class="table">
+      <div class="view"><canvas aria-hidden="true"></canvas><img alt="" hidden><button class="look-plain" type="button" aria-label="按住看原樣" data-en-aria-label="Hold for the original"></button><span class="flag" aria-hidden="true"></span></div>
+      <div class="strip"></div>
+    </div>
+    <div class="bench"><div class="bench-words" role="group"></div><div class="bench-tools" tabindex="-1"></div></div>
+  </section>
+
+  <section class="part real">
+    <h2><x-t lang="zh-Hant">真的那間，<br>從 RAW 開始。</x-t><x-t lang="en">The real one<br>starts from RAW.</x-t></h2>
+    <img class="shotpic" src="../screenshot.jpg" width="1920" height="1251" loading="lazy" decoding="async" alt="KezLook Creator 的 Mac 畫面：左邊風格，中間照片，右邊 RAW 顯影" data-en-alt="KezLook Creator on a Mac: looks on the left, the photo in the middle, RAW development on the right">
+    <dl>
+      <div><dt><x-t lang="zh-Hant">RAW 顯影</x-t><x-t lang="en">RAW development</x-t></dt><dd><x-t lang="zh-Hant">白平衡、高光回復、暗部提亮、降噪、細節。</x-t><x-t lang="en">White balance, highlight recovery, shadow lift, noise and detail.</x-t></dd></div>
+      <div><dt><x-t lang="zh-Hant">底片質感</x-t><x-t lang="en">Film texture</x-t></dt><dd><x-t lang="zh-Hant">顆粒、紅色光暈、柔光、柔焦、暗角，加上相框和日期。</x-t><x-t lang="en">Grain, halation, bloom, softness and vignette, plus frames and dates.</x-t></dd></div>
+      <div><dt><x-t lang="zh-Hant">這張照片</x-t><x-t lang="en">This photo</x-t></dt><dd><x-t lang="zh-Hant">逆光、室內、夜景各調一張，風格會自己學會適應。</x-t><x-t lang="en">Tune a backlit, an indoor and a night shot. The look learns to adapt.</x-t></dd></div>
+      <div><dt><x-t lang="zh-Hant">原尺寸</x-t><x-t lang="en">Full size</x-t></dt><dd><x-t lang="zh-Hant">照片以原始解析度輸出，保留拍攝日期。</x-t><x-t lang="en">Photos export at native resolution and keep their capture date.</x-t></dd></div>
+    </dl>
+  </section>
+
+  <section class="part two" id="install">
+    <h2><x-t lang="zh-Hant">裝起來</x-t><x-t lang="en">Install</x-t></h2>
+    <ol>
+      <li><h3><x-t lang="zh-Hant">拖進「應用程式」</x-t><x-t lang="en">Drag it into Applications</x-t></h3></li>
+      <li><h3><x-t lang="zh-Hant">第一次打不開的話，在「終端機」跑這行</x-t><x-t lang="en">If macOS blocks the first launch, run this in Terminal</x-t></h3>
+        <div class="command"><code>xattr -cr "/Applications/Kez Look Creator.app"</code><button class="quiet copy" type="button"><x-t lang="zh-Hant">複製</x-t><x-t lang="en">Copy</x-t></button></div></li>
+      <li><h3><x-t lang="zh-Hant">匯出後 AirDrop 到 iPhone，用 kez cam 打開</x-t><x-t lang="en">AirDrop your export to iPhone and open it in kez cam</x-t></h3></li>
+    </ol>
+  </section>
+
+  <section class="part two" id="learn-more">
+    <h2><x-t lang="zh-Hant">深入了解</x-t><x-t lang="en">Learn more</x-t></h2>
+    <div class="asks">
+      <details>
+        <summary><x-t lang="zh-Hant">為什麼「RAW 顯影」和「光線」都有曝光與對比？</x-t><x-t lang="en">Why do both RAW development and Light have exposure and contrast?</x-t></summary>
+        <p><x-t lang="zh-Hant">「RAW 顯影」發生在解碼感測器原始資料的階段。這裡的曝光（EV）與高光減曝能把過亮天空或燈泡原本藏在感測器裡的細節救回來，局部色調、暗部提亮與降噪也都在還沒有壓縮之前處理。</x-t><x-t lang="en">RAW development runs while decoding the sensor data. Its exposure (EV) and highlight protection pull real detail back out of bright skies or lamps, and handle local tone mapping, shadow lift and noise reduction before any display curve is applied.</x-t></p>
+        <p><x-t lang="zh-Hant">「光線」則在顯影完成之後才介入，用曝光、對比、亮部、暗部與褪色去決定最終畫面的反差與氣質，同時對 RAW 與一般快速模式都有效。簡單記法：想救回動態範圍與細節，動「RAW 顯影」；想決定底片風格的反差，動「光線」。</x-t><x-t lang="en">Light runs after development to shape the final look’s mood with exposure, contrast, highlights, shadows and fade — and works on both RAW and Fast mode shots. Rule of thumb: recover detail in RAW development; shape mood in Light.</x-t></p>
+      </details>
+      <details>
+        <summary><x-t lang="zh-Hant">「整個風格」和「這張照片」有什麼差別？</x-t><x-t lang="en">What’s the difference between Whole look and This photo?</x-t></summary>
+        <p><x-t lang="zh-Hant">「整個風格」是你這捲底片的預設配方，所有照片都會先套用這組設定，包括 RAW 顯影、光線、曲線、HSL 與質感。</x-t><x-t lang="en">Whole look is your film’s baseline recipe. Every photograph starts from these settings — RAW development, Light, curves, HSL and texture.</x-t></p>
+        <p><x-t lang="zh-Hant">切到「這張照片」時，你的微調只會記錄在這張照片當前的場景條件上。多調幾張不同光線（例如逆光、室內、夜景）的照片後，KezLook Creator 會自動歸納出隨場景變化的適應規則，讓同一個風格在不同環境下都能穩定出片。</x-t><x-t lang="en">Switching to This photo saves offsets for just that photograph’s lighting. Once you tune a few shots across different scenes (backlit, indoor, night), KezLook Creator automatically learns adaptive rules so the same look stays balanced everywhere.</x-t></p>
+      </details>
+      <details>
+        <summary><x-t lang="zh-Hant">ProRAW、一般 RAW 與快速模式有什麼不同？</x-t><x-t lang="en">How do ProRAW, ordinary RAW, and Fast mode differ?</x-t></summary>
+        <p><x-t lang="zh-Hant">ProRAW（DNG）保留了 Apple 影像管線的多幀降噪與寬廣動態範圍，同時仍保有線性色階與高光餘裕，是最推薦用來製作高品質風格的來源。</x-t><x-t lang="en">ProRAW (DNG) combines Apple’s multi-frame noise reduction and wide dynamic range with linear headroom, making it the recommended source for high-quality looks.</x-t></p>
+        <p><x-t lang="zh-Hant">一般 RAW（Bayer DNG）直接來自感測器、幾乎沒有機身銳化與計算攝影干預，顆粒與光影更接近傳統數位／底片相機，但雜訊會略高、需要搭配降噪與細節微調。</x-t><x-t lang="en">Ordinary RAW (Bayer DNG) comes straight from the sensor with minimal sharpening or computational processing. It feels more organic and camera-like, though it carries more grain and may need light noise reduction.</x-t></p>
+        <p><x-t lang="zh-Hant">快速模式（Fast）使用 iOS 已經處理好的影像直接套用風格，拍攝與存檔速度最快，適合日常隨手拍；但它不含 RAW 原始資料，因此不會經過「RAW 顯影」階段。</x-t><x-t lang="en">Fast mode applies your look directly to an image already processed by iOS for instant capture and saving. Because there is no raw file, it skips the RAW development step.</x-t></p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>KezLook Creator v1.0.1</span>
+  <nav><a href="../iphone/"><x-t lang="zh-Hant">iPhone 版</x-t><x-t lang="en">For iPhone</x-t></a><a href="https://github.com/KevinWang0829/kezcam/releases/tag/look-creator-v1.0.1"><x-t lang="zh-Hant">版本說明</x-t><x-t lang="en">Release notes</x-t></a><a href="../../">kez cam</a><a href="../../privacy/"><x-t lang="zh-Hant">隱私權政策</x-t><x-t lang="en">Privacy</x-t></a></nav>
+</footer>
+<script src="../../assets/cat.js"></script>
+<script src="../hand.js"></script>
+<script type="module" src="mac.js"></script>
+</body>
+</html>
