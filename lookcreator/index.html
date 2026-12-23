@@ -73,6 +73,7 @@
   .nav { display: flex; align-items: center; gap: 20px; font-size: 13px; color: var(--secondary); }
   .nav a.link:hover { color: var(--ink); }
   @media (max-width: 640px) { .nav a.hide-sm { display: none; } }
+  @media (max-width: 400px) { .brand .sub { display: none; } }
 
   .btn-ink {
     display: inline-flex; align-items: center; justify-content: center;
@@ -157,7 +158,24 @@
     .tool-row { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
   }
 
-  #flow, #tools, #learn-more, #install { scroll-margin-top: 84px; }
+  /* A look to try: one row of its photographs, each as wide as its shape asks for */
+  .sample { padding: 72px 0; border-top: 1px solid var(--hairline); }
+  .sample-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 28px; }
+  .sample h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .sample-head p { font-size: 15px; line-height: 1.7; color: var(--secondary); max-width: 560px; }
+  .sample-row, .sample-row > div { display: flex; gap: 8px; min-width: 0; }
+  .sample-row > div:first-child { flex: 2.667; }
+  .sample-row > div:last-child { flex: 2.083; }
+  .sample-row img { display: block; min-width: 0; width: 0; height: auto; flex: 1.333; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+  .sample-row img.tall { flex: 0.75; aspect-ratio: 3 / 4; }
+  @media (max-width: 720px) {
+    .sample { padding: 48px 0; }
+    .sample-head { flex-direction: column; align-items: flex-start; gap: 20px; margin-bottom: 24px; }
+    .sample-row { flex-direction: column; }
+    .sample-row > div:first-child, .sample-row > div:last-child { flex: none; }
+  }
+
+  #flow, #tools, #learn-more, #install, #sample { scroll-margin-top: 84px; }
 
   /* Learn more (FAQ rhythm, hairline rows, zero nested boxes) */
   .faq {
@@ -280,6 +298,26 @@
       <svg class="hand-icon" data-category="instant" data-size="40"></svg>
       <h2><x-t lang="zh-Hant">原畫質輸出照片</x-t><x-t lang="en">Full-resolution photo export</x-t></h2>
       <p><x-t lang="zh-Hant">調到喜歡的樣子除了匯出成 <code>.kezlook</code>，也能直接以原始檔完整解析度、JPEG <code>0.98</code> 輸出保存，並保留 EXIF 拍攝日期與印字。</x-t><x-t lang="en">Besides exporting <code>.kezlook</code> files, you can save any tuned photo directly at its full native resolution as JPEG <code>0.98</code>, keeping EXIF capture dates and stamps.</x-t></p>
+    </div>
+  </section>
+
+  <section class="sample" id="sample">
+    <div class="sample-head">
+      <div>
+        <h2><x-t lang="zh-Hant">先試一個範例：正片</x-t><x-t lang="en">Try a sample: Positive</x-t></h2>
+        <p><x-t lang="zh-Hant">黑的很黑，白的很白。用 iPhone 下載後，在 kez cam 的「我的風格」按「匯入 .kezlook」就能拍。</x-t><x-t lang="en">Black stays black, white stays white. Download it on your iPhone, then choose Import .kezlook inside My looks in kez cam.</x-t></p>
+      </div>
+      <a class="btn-ink" href="./samples/kez-cam-positive.kezlook" download="kez-cam-positive.kezlook"><x-t lang="zh-Hant">下載範例（1.7 MB）</x-t><x-t lang="en">Download sample (1.7 MB)</x-t></a>
+    </div>
+    <div class="sample-row">
+      <div>
+        <img src="./samples/positive-1.webp" alt="正片：海邊的礁岩" data-en-alt="Positive: rocks by the sea" width="840" height="630" loading="lazy" decoding="async">
+        <img src="./samples/positive-2.webp" alt="正片：海岸與巨石" data-en-alt="Positive: a boulder on the coast" width="840" height="630" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <img src="./samples/positive-3.webp" alt="正片：山與水面倒影" data-en-alt="Positive: a mountain and its reflection" width="840" height="630" loading="lazy" decoding="async">
+        <img class="tall" src="./samples/positive-4.webp" alt="正片：白色燈塔" data-en-alt="Positive: a white lighthouse" width="630" height="840" loading="lazy" decoding="async">
+      </div>
     </div>
   </section>
 
