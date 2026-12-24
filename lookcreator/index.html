@@ -7,47 +7,41 @@
 <meta name="description" content="做一款自己的風格，放進 kez cam 拍。iPhone 版和 Mac 版。" data-en-content="Make your own look and shoot with it in kez cam. For iPhone and Mac.">
 <meta property="og:title" content="KezLook Creator">
 <meta property="og:description" content="做一款自己的風格，放進 kez cam 拍。">
-<meta property="og:image" content="https://kevinwang0829.github.io/kezcam/lookcreator/lab/og-iphone.jpg">
+<meta property="og:image" content="https://kevinwang0829.github.io/kezcam/lookcreator/img/og.jpg">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 <!-- 以前的連結：安裝、說明都搬到 Mac 版那一頁了。 -->
 <script>{ const old = { '#install': '#install', '#learn-more': '#learn-more', '#flow': '', '#tools': '' }[location.hash]; if (old !== undefined) location.replace('mac/' + location.search + old); }</script>
-<link rel="icon" href="lab/icon.webp" media="(prefers-color-scheme: light)">
-<link rel="icon" href="lab/icon-dark.webp" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icon.webp" media="(prefers-color-scheme: light)">
+<link rel="icon" href="img/icon-dark.webp" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="../assets/lang.css">
-<link rel="stylesheet" href="lab/base.css">
-<link rel="stylesheet" href="lab/hub.css">
+<link rel="stylesheet" href="pages.css">
 <script src="../assets/lang.js"></script>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="./" aria-label="KezLook Creator"><picture><source srcset="lab/mark-dark.webp" media="(prefers-color-scheme: dark)"><img src="lab/mark.webp" alt="" width="32" height="32"></picture><span>KezLook Creator</span></a>
-  <nav class="pages" aria-label="KezLook Creator"><a href="iphone/">iPhone</a><a href="mac/">Mac</a></nav>
-  <nav class="side"><a href="../">kez cam</a><button class="lang-btn" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button></nav>
+<header class="top wide">
+  <a class="brand" href="./" aria-label="KezLook Creator"><i class="mark"></i><span>KezLook Creator</span></a>
+  <nav aria-label="KezLook Creator"><a href="iphone/">iPhone</a><a href="mac/">Mac</a><a class="home" href="../">kez cam</a><button class="lang-btn" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button></nav>
 </header>
 <main>
-  <section class="both">
-    <h1><x-t lang="zh-Hant">做一款<br>自己的風格。</x-t><x-t lang="en">Make a look<br>of your own.</x-t></h1>
-    <div class="shelf">
-      <a class="thing for-phone" href="iphone/">
-        <div class="phone"><picture><source srcset="iphone/screens/home-dark.webp" media="(prefers-color-scheme: dark)"><img src="iphone/screens/home-light.webp" width="804" height="1748" alt="" fetchpriority="high"></picture></div>
-        <span class="what"><b>iPhone</b><i class="beta"><x-t lang="zh-Hant">公測即將開放</x-t><x-t lang="en">Beta coming soon</x-t></i></span>
-      </a>
-      <a class="thing for-mac" href="mac/">
-        <img class="screen" src="screenshot.jpg" width="1920" height="1251" alt="">
-        <span class="what"><b>Mac</b><i><x-t lang="zh-Hant">免費下載</x-t><x-t lang="en">Free download</x-t></i></span>
-      </a>
-      <svg class="shelf-cat" viewBox="0 0 60 50" aria-hidden="true"></svg>
+  <section class="desk wrap">
+    <h1><x-t lang="zh-Hant">做一款自己的風格。</x-t><x-t lang="en">Make a look of your own.</x-t></h1>
+    <div class="pair">
+      <a href="mac/" tabindex="-1" aria-hidden="true"><img class="window" src="img/window.webp" width="1920" height="1207" alt="" fetchpriority="high"></a>
+      <a href="iphone/" tabindex="-1" aria-hidden="true"><div class="phone"><picture><source srcset="iphone/screens/home-dark.webp" media="(prefers-color-scheme: dark)"><img src="iphone/screens/home-light.webp" width="804" height="1748" fetchpriority="high" alt=""></picture></div></a>
+    </div>
+    <div class="names">
+      <a href="mac/"><h2>Mac</h2><p><x-t lang="zh-Hant">大螢幕，慢慢調。</x-t><x-t lang="en">A big screen and all the time you need.</x-t></p><span class="way"><x-t lang="zh-Hant">免費下載</x-t><x-t lang="en">Free download</x-t></span></a>
+      <a href="iphone/"><h2>iPhone</h2><p><x-t lang="zh-Hant">走到哪，調到哪。</x-t><x-t lang="en">Wherever you happen to be.</x-t></p><span class="way"><x-t lang="zh-Hant">加入公測</x-t><x-t lang="en">Join the beta</x-t></span></a>
     </div>
   </section>
 
-  <section class="sample" id="sample">
-    <div class="sample-words">
-      <h2><x-t lang="zh-Hant">先拿一款去拍</x-t><x-t lang="en">Take one with you</x-t></h2>
-      <p><x-t lang="zh-Hant">正片。黑的很黑，白的很白。用 iPhone 下載，在 kez cam 的「我的風格」匯入。</x-t><x-t lang="en">Positive. Blacks stay black, whites stay white. Download it on your iPhone and import it under My looks in kez cam.</x-t></p>
-      <a class="long ink" href="samples/kez-cam-positive.kezlook" download="kez-cam-positive.kezlook"><x-t lang="zh-Hant">下載正片（1.9 MB）</x-t><x-t lang="en">Download Positive (1.9 MB)</x-t></a>
+  <section class="part wide" id="sample">
+    <div class="head">
+      <div><h2><x-t lang="zh-Hant">先拿一款去拍</x-t><x-t lang="en">Take one with you</x-t></h2><p><x-t lang="zh-Hant">正片。黑的很黑，白的很白。用 iPhone 下載，在 kez cam 的「我的風格」匯入。</x-t><x-t lang="en">Positive. Blacks stay black, whites stay white. Download it on your iPhone and import it under My looks in kez cam.</x-t></p></div>
+      <a class="line" href="samples/kez-cam-positive.kezlook" download="kez-cam-positive.kezlook"><x-t lang="zh-Hant">下載正片（1.9 MB）</x-t><x-t lang="en">Download Positive (1.9 MB)</x-t></a>
     </div>
-    <div class="sample-row">
+    <div class="film">
       <img src="samples/positive-1.webp" alt="正片：逆光的街道與樹影" data-en-alt="Positive: a street and trees against the sun" width="630" height="840" loading="lazy" decoding="async">
       <img src="samples/positive-2.webp" alt="正片：山腳下的芒草" data-en-alt="Positive: silvergrass below the hills" width="630" height="840" loading="lazy" decoding="async">
       <img src="samples/positive-3.webp" alt="正片：暗處的摺紙燈" data-en-alt="Positive: folded paper lamps in the dark" width="630" height="840" loading="lazy" decoding="async">
@@ -55,11 +49,10 @@
     </div>
   </section>
 </main>
-<footer>
+<footer class="wide">
   <span>KezLook Creator</span>
   <nav><a href="../">kez cam</a><a href="../privacy/"><x-t lang="zh-Hant">隱私權政策</x-t><x-t lang="en">Privacy</x-t></a></nav>
 </footer>
-<script src="../assets/cat.js"></script>
-<script type="module" src="lab/hub.js"></script>
+<script src="hand.js"></script>
 </body>
 </html>

@@ -1,0 +1,60 @@
+/* KezLook Creator 的入口頁和 iPhone 頁。顏色與字照 kez cam 的「安靜的墨水」和 Mac 頁：紙、墨、灰，照片自己帶顏色。 */
+:root {
+  color-scheme: light dark;
+  --canvas: #fafaf8; --ink: #111; --on-ink: #fafaf8; --secondary: #666; --quiet: #757575; --hairline: rgba(17,17,17,.12); --mist: rgba(17,17,17,.06);
+  --ease: cubic-bezier(.32,.72,0,1); --edge: 32px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif; font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%;
+}
+@media (prefers-color-scheme: dark) { :root { --canvas: #121212; --ink: #ededed; --on-ink: #121212; --secondary: #a0a0a0; --quiet: #8c8c8c; --hairline: rgba(237,237,237,.14); --mist: rgba(237,237,237,.08); } }
+@media (max-width: 720px) { :root { --edge: 20px; } }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--canvas); } body { color: var(--ink); background: var(--canvas); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a, button { font: inherit; color: inherit; background: none; border: 0; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 8px; }
+img, svg { display: block; } img { max-width: 100%; }
+h1, h2 { font-weight: 600; text-wrap: balance; } h1 { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.12; letter-spacing: -.03em; text-align: center; } h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.2; letter-spacing: -.02em; } p { text-wrap: pretty; line-height: 1.65; color: var(--secondary); }
+.ink-stroke { stroke: var(--ink); } .ink-fill { fill: var(--ink); } .paper-fill { fill: var(--canvas); }
+.wrap, .wide { width: 100%; max-width: 1104px; margin-inline: auto; padding-inline: var(--edge); } .wide { max-width: 1344px; } .part { padding-block: 96px; }
+
+/* 頁首、頁尾 */
+.top { display: flex; align-items: center; justify-content: space-between; height: 72px; } .brand { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.mark { width: 32px; height: 32px; background: currentColor; -webkit-mask: url(img/mark-dark.webp) center / contain no-repeat; mask: url(img/mark-dark.webp) center / contain no-repeat; mask-mode: luminance; }
+.top nav { display: flex; align-items: center; gap: 8px; margin-right: -4px; font-size: 14px; color: var(--secondary); } .top nav a { display: flex; align-items: center; height: 44px; padding: 0 12px; } .top nav [aria-current] { color: var(--ink); font-weight: 600; } .top .lang-btn { min-height: 44px; margin-left: 8px; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 32px 40px; font-size: 13px; color: var(--quiet); } footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+@media (hover: hover) { .top nav a:hover, footer a:hover { color: var(--ink); } }
+
+/* 按鈕和手機框 */
+.join { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 28px; border-radius: 24px; background: var(--ink); color: var(--on-ink); font-size: 15px; font-weight: 600; white-space: nowrap; } .join:active { opacity: .7; }
+.line { flex: none; display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 18px; border: 1px solid var(--ink); font-size: 14px; white-space: nowrap; position: relative; } .line::after { content: ''; position: absolute; inset: -4px 0; } .line:active { background: var(--mist); }
+.way { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; } .way::after { content: '→'; margin-left: 8px; font-weight: 400; transition: transform .3s var(--ease); } a:hover > .way::after, .way:hover::after { transform: translateX(4px); }
+.phone { width: min(304px, 72vw); aspect-ratio: 804 / 1748; border-radius: 44px; overflow: hidden; background: var(--canvas); box-shadow: 0 0 0 8px var(--canvas), 0 0 0 10px var(--ink); } .phone img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 入口：Mac 和 iPhone 並排，底部對齊 */
+.desk { padding-top: 32px; } .desk h1 { margin-bottom: 40px; } .pair, .names { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; } .pair { align-items: end; margin-bottom: 40px; }
+.pair .window { width: 100%; height: auto; border-radius: 12px; } .pair .phone { width: clamp(120px, 17vw, 232px); border-radius: clamp(22px, 2.6vw, 36px); box-shadow: 0 0 0 6px var(--canvas), 0 0 0 8px var(--ink); } .pair .window, .pair .phone { transition: transform .5s var(--ease); }
+@media (hover: hover) { .pair a:hover > * { transform: translateY(-8px); } } @media (prefers-color-scheme: dark) { .pair .window { box-shadow: 0 0 0 1px var(--hairline); } }
+.names a:last-child { width: clamp(136px, 17vw + 16px, 248px); } .names h2 { font-size: clamp(22px, 2.4vw, 30px); } .names p { margin: 8px 0 4px; font-size: 16px; }
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 32px; } .head p { margin-top: 12px; font-size: 17px; }
+.film { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .film img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
+
+/* iPhone 頁 */
+.hero { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-block: 72px 64px; text-align: center; } .hero p { max-width: 480px; font-size: 17px; } .get { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 8px; } .get small { font-size: 13px; color: var(--quiet); }
+.fan { display: flex; justify-content: center; align-items: flex-start; gap: 48px; padding-block: 12px; overflow: hidden; } .fan .phone { flex: none; } .fan .phone:nth-child(odd) { margin-top: 72px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; } .two svg { margin-bottom: 24px; } .say p { margin-top: 16px; font-size: 17px; max-width: 440px; }
+.shares { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: calc(50% - 50vw); padding: 4px max(var(--edge), calc(50vw - 640px)); scroll-padding-inline: max(var(--edge), calc(50vw - 640px)); }
+.share { flex: none; position: relative; width: clamp(242px, 20.9vw, 302px); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 8px; background: #fafaf8; color: #111; scroll-snap-align: start; container-type: inline-size; box-shadow: 0 0 0 1px var(--hairline); } .share.dark { background: #111; color: #ededed; } .share > img { position: absolute; object-fit: cover; max-width: none; }
+.share .id { position: absolute; left: 0; right: 0; display: grid; justify-items: center; } .share .id b { display: flex; align-items: center; gap: 2cqw; font-size: 6cqw; font-weight: 600; } .share .id u { margin-top: 8cqw; padding: 0 4cqw; height: 8cqw; border: 1px dashed currentColor; border-radius: 4cqw; font-size: 3cqw; line-height: 7.4cqw; text-decoration: none; opacity: .5; } .share .id small { margin-top: 8cqw; font-size: 3cqw; opacity: .7; }
+.share .ink-stroke { stroke: currentColor; } .share .ink-fill { fill: currentColor; } .share .paper-fill { fill: none; } .polar { position: absolute; width: 49%; padding: 2% 2% 9%; background: #fafaf8; } .polar img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.part > h2 { margin-bottom: 40px; } .kit { display: grid; gap: 32px; } .kit div { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; align-items: baseline; } .kit dt { font-size: 20px; font-weight: 600; letter-spacing: -.01em; } .kit dd { font-size: 17px; line-height: 1.65; color: var(--secondary); }
+.slip { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; } .slip .phone { justify-self: center; } .slip .way { margin-top: 16px; }
+.end { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-block: 64px 96px; }
+
+@media (max-width: 720px) {
+  .top { height: 56px; } .top .home { display: none; } .top nav { gap: 0; } .part { padding-block: 64px; } .part > h2 { margin-bottom: 24px; } .head { flex-direction: column; align-items: flex-start; gap: 20px; } .head p, .say p, .kit dd, .hero p { font-size: 16px; }
+  .pair { gap: 28px; } .pair .window { border-radius: 8px; } .pair .phone { width: 84px; border-radius: 18px; box-shadow: 0 0 0 4px var(--canvas), 0 0 0 5.5px var(--ink); } .names { grid-template-columns: 1fr 1fr; gap: 24px; } .names a:last-child { width: auto; } .names p { font-size: 15px; } .film { grid-template-columns: 1fr 1fr; }
+  .hero { padding-block: 40px; gap: 20px; } .pair { margin-bottom: 32px; } .fan { gap: 28px; } .fan .phone { width: 232px; border-radius: 36px; } .fan .phone:nth-child(odd) { margin-top: 48px; } .two, .slip { grid-template-columns: 1fr; gap: 40px; } .slip { gap: 48px; } .slip .say { order: 2; } .shares { gap: 16px; } .share { width: 208px; } .kit div { grid-template-columns: 1fr; gap: 4px; } .end { padding-block: 40px 64px; }
+}
+@media (max-width: 480px) { .brand span { display: none; } }
+@view-transition { navigation: auto; } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } @view-transition { navigation: none; } }
