@@ -2,73 +2,374 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title data-en="KezLook Creator for Mac">KezLook Creator for Mac</title>
-<meta name="description" content="在 Mac 上做自己的風格：RAW 顯影、曲線、八色、分色、顆粒，匯出 .kezlook 給 kez cam 拍。免費，直接在這一頁試調。" data-en-content="Make your own look on a Mac: RAW development, curves, eight hues, split tone and grain, exported as a .kezlook for kez cam. Free. Try the grading right on this page.">
-<meta property="og:title" content="KezLook Creator for Mac">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Kez Look Creator · kez cam">Kez Look Creator · kez cam</title>
+<meta name="description" content="免費的 macOS 工具，用來調校底片配方、原畫質輸出照片，並匯出成 .kezlook 放進你的 iPhone。" data-en-content="A free macOS tool to craft film recipes, export full-resolution photos, and package .kezlook files for kez cam on iPhone.">
+<meta property="og:title" content="Kez Look Creator · kez cam">
 <meta property="og:description" content="把你喜歡的色調，做成自己的底片。">
-<meta property="og:image" content="https://kevinwang0829.github.io/kezcam/lookcreator/lab/og-mac.jpg">
+<meta property="og:image" content="https://kevinwang0829.github.io/kezcam/lookcreator/screenshot.jpg">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="../lab/icon.webp" media="(prefers-color-scheme: light)">
-<link rel="icon" href="../lab/icon-dark.webp" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/icon.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../../assets/icon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../../assets/icon.png">
 <link rel="stylesheet" href="../../assets/lang.css">
-<link rel="stylesheet" href="../lab/base.css">
-<link rel="stylesheet" href="mac.css">
 <script src="../../assets/lang.js"></script>
+<style>
+  :root {
+    color-scheme: light dark;
+    --canvas: #fafaf8;
+    --surface: #f2f2ee;
+    --ink: #111111;
+    --on-ink: #fafaf8;
+    --secondary: #666666;
+    --quiet: #888888;
+    --hairline: rgba(17, 17, 17, 0.12);
+    --chip: rgba(17, 17, 17, 0.06);
+    --ease: cubic-bezier(0.32, 0.72, 0, 1);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --canvas: #0e0e0e;
+      --surface: #171717;
+      --ink: #ededed;
+      --on-ink: #0e0e0e;
+      --secondary: #9a9a9a;
+      --quiet: #6e6e6e;
+      --hairline: rgba(237, 237, 237, 0.14);
+      --chip: rgba(237, 237, 237, 0.08);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--canvas); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  a, button { font: inherit; color: inherit; background: none; border: 0; text-decoration: none; cursor: pointer; }
+  code { font-family: "SF Mono", ui-monospace, Menlo, monospace; }
+  .ink-stroke { stroke: var(--ink); }
+  .ink-fill { fill: var(--ink); }
+  .paper-fill { fill: var(--canvas); }
+  .paper-stroke { stroke: var(--canvas); }
+  .quiet-stroke { stroke: var(--quiet); }
+  .faint-stroke { stroke: var(--hairline); }
+
+  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 640px) { .wrap { padding: 0 20px; } }
+
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--canvas) 88%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  header .wrap {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    height: 64px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+  .brand img { width: 24px; height: 24px; border-radius: 6px; display: block; }
+  .brand .sub { font-weight: 400; color: var(--quiet); }
+  .nav { display: flex; align-items: center; gap: 20px; font-size: 13px; color: var(--secondary); }
+  .nav a.link:hover { color: var(--ink); }
+  @media (max-width: 640px) { .nav a.hide-sm { display: none; } }
+  @media (max-width: 400px) { .brand .sub { display: none; } }
+
+  .btn-ink {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 44px; padding: 0 24px; border-radius: 999px;
+    background: var(--ink); color: var(--on-ink);
+    font-size: 14px; font-weight: 500; white-space: nowrap;
+    transition: opacity 160ms var(--ease);
+  }
+  .btn-ink:hover { opacity: 0.86; }
+  .btn-sm { height: 32px; padding: 0 16px; font-size: 13px; }
+  .meta { font-size: 13px; color: var(--quiet); }
+
+  /* Hero */
+  .hero {
+    padding: 88px 0 60px;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 24px;
+  }
+  .hero h1 {
+    font-size: 48px; line-height: 1.14; font-weight: 600; letter-spacing: -0.03em;
+    max-width: 680px;
+  }
+  .hero .lead {
+    font-size: 17px; line-height: 1.65; color: var(--secondary);
+    max-width: 540px;
+  }
+  .cta { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 4px; }
+  @media (max-width: 640px) {
+    .hero { padding: 56px 0 40px; }
+    .hero h1 { font-size: 32px; }
+    .hero .lead { font-size: 16px; }
+  }
+
+  /* Real app screenshot */
+  .showcase { padding-bottom: 80px; }
+  .app-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid var(--hairline);
+  }
+  @media (max-width: 640px) {
+    .showcase { padding-bottom: 56px; }
+    .app-shot { border-radius: 10px; }
+  }
+
+  /* Two pillars */
+  .pillars {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px; padding: 72px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .pillar { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .pillar svg { margin-bottom: 4px; }
+  .pillar h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+  .pillar p { font-size: 15px; line-height: 1.7; color: var(--secondary); }
+  @media (max-width: 640px) {
+    .pillars { grid-template-columns: 1fr; gap: 40px; padding: 48px 0; }
+  }
+
+  /* Tools overview */
+  .tools {
+    display: grid; grid-template-columns: 240px minmax(0, 1fr);
+    gap: 48px; padding: 72px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .tools h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .tool-list { display: flex; flex-direction: column; }
+  .tool-row {
+    display: grid; grid-template-columns: 168px minmax(0, 1fr);
+    gap: 24px; padding: 20px 0;
+    border-bottom: 1px solid var(--hairline);
+    align-items: baseline;
+  }
+  .tool-row:first-child { padding-top: 0; }
+  .tool-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .tool-row b { font-size: 15px; font-weight: 600; }
+  .tool-row p { font-size: 14px; line-height: 1.65; color: var(--secondary); }
+  @media (max-width: 720px) {
+    .tools { grid-template-columns: 1fr; gap: 28px; padding: 48px 0; }
+    .tool-row { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
+  }
+
+  /* A look to try: one row of its photographs, each as wide as its shape asks for */
+  .sample { padding: 72px 0; border-top: 1px solid var(--hairline); }
+  .sample-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 28px; }
+  .sample h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .sample-head p { font-size: 15px; line-height: 1.7; color: var(--secondary); max-width: 560px; }
+  .sample-row, .sample-row > div { display: flex; gap: 8px; min-width: 0; }
+  .sample-row > div:first-child { flex: 1.5; }
+  .sample-row > div:last-child { flex: 1.5; }
+  .sample-row img { display: block; min-width: 0; width: 0; height: auto; flex: 1.333; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+  .sample-row img.tall { flex: 0.75; aspect-ratio: 3 / 4; }
+  @media (max-width: 720px) {
+    .sample { padding: 48px 0; }
+    .sample-head { flex-direction: column; align-items: flex-start; gap: 20px; margin-bottom: 24px; }
+    .sample-row { flex-direction: column; }
+    .sample-row > div:first-child, .sample-row > div:last-child { flex: none; }
+  }
+
+  #flow, #tools, #learn-more, #install, #sample { scroll-margin-top: 84px; }
+
+  /* Learn more (FAQ rhythm, hairline rows, zero nested boxes) */
+  .faq {
+    display: grid; grid-template-columns: 240px minmax(0, 1fr);
+    gap: 48px; padding: 72px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .faq h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .faq-list { display: flex; flex-direction: column; }
+  .faq details { border-bottom: 1px solid var(--hairline); }
+  .faq details:first-child { border-top: 0; }
+  .faq details:last-child { border-bottom: 0; }
+  .faq summary {
+    list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 20px 0; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  .faq details:first-child summary { padding-top: 0; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; flex: none; font-size: 18px; font-weight: 400; color: var(--quiet);
+    line-height: 1; transition: transform 160ms var(--ease);
+  }
+  .faq details[open] summary::after { content: "−"; color: var(--ink); }
+  .faq details p {
+    font-size: 14px; line-height: 1.75; color: var(--secondary);
+    padding-bottom: 20px; max-width: 640px;
+  }
+  .faq details p + p { padding-top: 0; }
+  @media (max-width: 720px) {
+    .faq { grid-template-columns: 1fr; gap: 24px; padding: 48px 0; }
+    .faq summary { padding: 16px 0; }
+    .faq details p { padding-bottom: 16px; }
+  }
+
+  /* Install steps */
+  .steps {
+    display: grid; grid-template-columns: 240px minmax(0, 1fr);
+    gap: 48px; padding: 72px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .steps h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .step-list { display: flex; flex-direction: column; gap: 28px; }
+  .step-item { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .step-num { font-size: 13px; color: var(--quiet); padding-top: 2px; }
+  .step-item b { display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .step-item p { font-size: 14px; line-height: 1.65; color: var(--secondary); }
+  .cmd-line {
+    display: inline-flex; align-items: center; gap: 12px;
+    margin-top: 10px; padding: 8px 8px 8px 16px;
+    border-radius: 12px; background: var(--chip);
+    font-size: 12px; max-width: 100%; overflow-x: auto;
+  }
+  .cmd-line code { white-space: nowrap; }
+  .copy-btn {
+    flex: none; height: 28px; padding: 0 12px; border-radius: 8px;
+    background: var(--canvas); border: 1px solid var(--hairline);
+    font-size: 12px; color: var(--ink);
+  }
+  .copy-btn:hover { border-color: var(--ink); }
+  @media (max-width: 720px) {
+    .steps { grid-template-columns: 1fr; gap: 28px; padding: 48px 0; }
+  }
+
+  footer {
+    border-top: 1px solid var(--hairline);
+    padding: 28px 0;
+    font-size: 13px; color: var(--quiet);
+  }
+  footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer nav { display: flex; gap: 20px; }
+  footer nav a:hover { color: var(--ink); }
+</style>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="../" aria-label="KezLook Creator"><picture><source srcset="../lab/mark-dark.webp" media="(prefers-color-scheme: dark)"><img src="../lab/mark.webp" alt="" width="32" height="32"></picture><span>KezLook Creator</span></a>
-  <nav class="pages" aria-label="KezLook Creator"><a href="../iphone/">iPhone</a><a href="./" aria-current="page">Mac</a></nav>
-  <nav class="side"><a href="../../">kez cam</a><button class="lang-btn" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button></nav>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../../">
+      <picture>
+        <source srcset="../../assets/icon-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="../../assets/icon.png" alt="">
+      </picture>
+      <span>kez cam <span class="sub">/ Look Creator</span></span>
+    </a>
+    <nav class="nav">
+      <a class="link hide-sm" href="../../"><x-t lang="zh-Hant">回到首頁</x-t><x-t lang="en">Home</x-t></a>
+      <button class="lang-btn" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button>
+      <a class="btn-ink btn-sm" href="https://github.com/KevinWang0829/kezcam/releases/download/look-creator-v1.0.1/Kez-Look-Creator-v1.0.1-macOS-arm64.zip"><x-t lang="zh-Hant">下載</x-t><x-t lang="en">Download</x-t></a>
+    </nav>
+  </div>
 </header>
-<main>
-  <section class="intro">
+
+<main class="wrap">
+  <section class="hero">
     <h1><x-t lang="zh-Hant">把你喜歡的色調，<br>做成自己的底片。</x-t><x-t lang="en">Turn your favourite tones<br>into your own film.</x-t></h1>
-    <div class="get">
-      <a class="long ink download" href="https://github.com/KevinWang0829/kezcam/releases/download/look-creator-v1.0.1/Kez-Look-Creator-v1.0.1-macOS-arm64.zip"><x-t lang="zh-Hant">免費下載</x-t><x-t lang="en">Download free</x-t></a>
-      <button class="long ink beam" type="button" hidden><x-t lang="zh-Hant">把這頁傳到 Mac</x-t><x-t lang="en">Send this page to a Mac</x-t></button>
-      <span class="small"><x-t lang="zh-Hant">macOS 26 以上，Apple Silicon</x-t><x-t lang="en">macOS 26 or later, Apple silicon</x-t></span>
+    <p class="lead">
+      <x-t lang="zh-Hant">Kez Look Creator 是免費的 macOS 工具。用與 iPhone 完全相同的沖洗引擎調校配方、原畫質輸出照片，並匯出成 <code>.kezlook</code> 放進你的 kez cam。</x-t>
+      <x-t lang="en">Kez Look Creator is a free macOS app built on the exact same developing engine as kez cam. Craft recipes, export full-resolution photos, and package <code>.kezlook</code> files for your iPhone.</x-t>
+    </p>
+    <div class="cta">
+      <a class="btn-ink" href="https://github.com/KevinWang0829/kezcam/releases/download/look-creator-v1.0.1/Kez-Look-Creator-v1.0.1-macOS-arm64.zip">
+        <x-t lang="zh-Hant">下載 v1.0.1（Apple Silicon）</x-t><x-t lang="en">Download v1.0.1 (Apple Silicon)</x-t>
+      </a>
+      <span class="meta">
+        <x-t lang="zh-Hant">macOS 26.0+ · 離線運作，照片不會上傳 · </x-t><x-t lang="en">macOS 26.0+ · 100% offline · </x-t><a href="https://github.com/KevinWang0829/kezcam/releases/tag/look-creator-v1.0.1" style="text-decoration:underline;text-underline-offset:3px;">Release notes</a>
+      </span>
     </div>
-    <button class="cord" type="button" aria-label="開燈、關燈" data-en-aria-label="Light on or off"><svg viewBox="0 0 24 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="ink-stroke" d="M12-120C12-40 12.700 46 11.900 176" fill="none" stroke-width="1.5" stroke-linecap="round"/><path class="ink-stroke paper-fill" d="M11.8 175.8c-3.2.9-5.6 6.700-5.900 11.500-.3 4.600 2.300 6.900 6.200 6.800 4-.1 6.300-2.600 5.900-7.100-.4-4.700-3.300-11.700-6.200-11.200Z" stroke-width="1.6" stroke-linejoin="round"/><path class="ink-stroke" d="M7.100 183.600c3 1 6.700 1 9.700-.1" fill="none" stroke-width="1.300" stroke-linecap="round"/></svg></button>
-    <svg class="house-cat" viewBox="0 0 60 50" aria-hidden="true"></svg>
   </section>
 
-  <section class="window" aria-label="線上暗房" data-en-aria-label="Darkroom in the browser">
-    <div class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="bar-name"></span><button class="pill export" type="button"><x-t lang="zh-Hant">匯出 .kezlook</x-t><x-t lang="en">Export .kezlook</x-t></button></div>
-    <div class="looks" role="group" aria-label="風格" data-en-aria-label="Looks"></div>
-    <div class="table">
-      <div class="view"><canvas aria-hidden="true"></canvas><img alt="" hidden><button class="look-plain" type="button" aria-label="按住看原樣" data-en-aria-label="Hold for the original"></button><span class="flag" aria-hidden="true"></span></div>
-      <div class="strip"></div>
+  <section class="showcase">
+    <img class="app-shot" src="../screenshot.jpg" alt="Kez Look Creator 主畫面截圖" data-en-alt="Kez Look Creator app screenshot" width="1920" height="1251">
+  </section>
+
+  <section class="pillars">
+    <div class="pillar">
+      <svg class="hand-icon" data-category="canister" data-size="40"></svg>
+      <h2><x-t lang="zh-Hant">同一個沖洗引擎</x-t><x-t lang="en">The same developing engine</x-t></h2>
+      <p><x-t lang="zh-Hant">直接內建 kez cam 的色彩、曲線、顆粒、光暈、相框與日期印字。在 Mac 上調好的配方，匯入 iPhone 後拍起來完全一致。</x-t><x-t lang="en">Built directly with kez cam’s colour, curves, grain, halation, frames and date stamps. What you tune on Mac matches what you shoot on iPhone.</x-t></p>
     </div>
-    <div class="bench"><div class="bench-words" role="group"></div><div class="bench-tools" tabindex="-1"></div></div>
+    <div class="pillar">
+      <svg class="hand-icon" data-category="instant" data-size="40"></svg>
+      <h2><x-t lang="zh-Hant">原畫質輸出照片</x-t><x-t lang="en">Full-resolution photo export</x-t></h2>
+      <p><x-t lang="zh-Hant">調到喜歡的樣子除了匯出成 <code>.kezlook</code>，也能直接以原始檔完整解析度、JPEG <code>0.98</code> 輸出保存，並保留 EXIF 拍攝日期與印字。</x-t><x-t lang="en">Besides exporting <code>.kezlook</code> files, you can save any tuned photo directly at its full native resolution as JPEG <code>0.98</code>, keeping EXIF capture dates and stamps.</x-t></p>
+    </div>
   </section>
 
-  <section class="part real">
-    <h2><x-t lang="zh-Hant">真的那間，<br>從 RAW 開始。</x-t><x-t lang="en">The real one<br>starts from RAW.</x-t></h2>
-    <img class="shotpic" src="../screenshot.jpg" width="1920" height="1251" loading="lazy" decoding="async" alt="KezLook Creator 的 Mac 畫面：左邊風格，中間照片，右邊 RAW 顯影" data-en-alt="KezLook Creator on a Mac: looks on the left, the photo in the middle, RAW development on the right">
-    <dl>
-      <div><dt><x-t lang="zh-Hant">RAW 顯影</x-t><x-t lang="en">RAW development</x-t></dt><dd><x-t lang="zh-Hant">白平衡、高光回復、暗部提亮、降噪、細節。</x-t><x-t lang="en">White balance, highlight recovery, shadow lift, noise and detail.</x-t></dd></div>
-      <div><dt><x-t lang="zh-Hant">底片質感</x-t><x-t lang="en">Film texture</x-t></dt><dd><x-t lang="zh-Hant">顆粒、紅色光暈、柔光、柔焦、暗角，加上相框和日期。</x-t><x-t lang="en">Grain, halation, bloom, softness and vignette, plus frames and dates.</x-t></dd></div>
-      <div><dt><x-t lang="zh-Hant">這張照片</x-t><x-t lang="en">This photo</x-t></dt><dd><x-t lang="zh-Hant">逆光、室內、夜景各調一張，風格會自己學會適應。</x-t><x-t lang="en">Tune a backlit, an indoor and a night shot. The look learns to adapt.</x-t></dd></div>
-      <div><dt><x-t lang="zh-Hant">原尺寸</x-t><x-t lang="en">Full size</x-t></dt><dd><x-t lang="zh-Hant">照片以原始解析度輸出，保留拍攝日期。</x-t><x-t lang="en">Photos export at native resolution and keep their capture date.</x-t></dd></div>
-    </dl>
+  <section class="sample" id="sample">
+    <div class="sample-head">
+      <div>
+        <h2><x-t lang="zh-Hant">先試一個範例：正片</x-t><x-t lang="en">Try a sample: Positive</x-t></h2>
+        <p><x-t lang="zh-Hant">黑的很黑，白的很白。用 iPhone 下載後，在 kez cam 的「我的風格」按「匯入 .kezlook」就能拍。</x-t><x-t lang="en">Black stays black, white stays white. Download it on your iPhone, then choose Import .kezlook inside My looks in kez cam.</x-t></p>
+      </div>
+      <a class="btn-ink" href="../samples/kez-cam-positive.kezlook" download="kez-cam-positive.kezlook"><x-t lang="zh-Hant">下載範例（1.9 MB）</x-t><x-t lang="en">Download sample (1.9 MB)</x-t></a>
+    </div>
+    <div class="sample-row">
+      <div>
+        <img class="tall" src="../samples/positive-1.webp" alt="正片：逆光的街道與樹影" data-en-alt="Positive: a street and trees against the sun" width="630" height="840" loading="lazy" decoding="async">
+        <img class="tall" src="../samples/positive-2.webp" alt="正片：山腳下的芒草" data-en-alt="Positive: silvergrass below the hills" width="630" height="840" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <img class="tall" src="../samples/positive-3.webp" alt="正片：暗處的摺紙燈" data-en-alt="Positive: folded paper lamps in the dark" width="630" height="840" loading="lazy" decoding="async">
+        <img class="tall" src="../samples/positive-4.webp" alt="正片：白色燈塔" data-en-alt="Positive: a white lighthouse" width="630" height="840" loading="lazy" decoding="async">
+      </div>
+    </div>
   </section>
 
-  <section class="part two" id="install">
-    <h2><x-t lang="zh-Hant">裝起來</x-t><x-t lang="en">Install</x-t></h2>
-    <ol>
-      <li><h3><x-t lang="zh-Hant">拖進「應用程式」</x-t><x-t lang="en">Drag it into Applications</x-t></h3></li>
-      <li><h3><x-t lang="zh-Hant">第一次打不開的話，在「終端機」跑這行</x-t><x-t lang="en">If macOS blocks the first launch, run this in Terminal</x-t></h3>
-        <div class="command"><code>xattr -cr "/Applications/Kez Look Creator.app"</code><button class="quiet copy" type="button"><x-t lang="zh-Hant">複製</x-t><x-t lang="en">Copy</x-t></button></div></li>
-      <li><h3><x-t lang="zh-Hant">匯出後 AirDrop 到 iPhone，用 kez cam 打開</x-t><x-t lang="en">AirDrop your export to iPhone and open it in kez cam</x-t></h3></li>
-    </ol>
+  <section class="steps" id="flow">
+    <h2><x-t lang="zh-Hant">沖洗流程</x-t><x-t lang="en">How it works</x-t></h2>
+    <div class="step-list">
+      <div class="step-item">
+        <span class="step-num">01</span>
+        <div>
+          <b><x-t lang="zh-Hant">RAW 顯影</x-t><x-t lang="en">RAW development</x-t></b>
+          <p><x-t lang="zh-Hant">從感測器原始檔開始，先解出動態範圍、高光回復、暗部提亮、局部色調與降噪銳化，決定這張底片的物理基底。</x-t><x-t lang="en">Starts from the sensor’s raw file to recover dynamic range, highlights, shadow lift, local tone mapping, noise reduction and detail.</x-t></p>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-num">02</span>
+        <div>
+          <b><x-t lang="zh-Hant">風格調色</x-t><x-t lang="en">Look grading</x-t></b>
+          <p><x-t lang="zh-Hant">再於顯影完成的影像上套用光線、RGB 曲線、8 色 HSL、高光／陰影分色與底片質感，塑造這捲底片的個性。</x-t><x-t lang="en">Layers Light, RGB curves, 8-colour HSL, split toning and film texture on top of the developed image to define the look’s character.</x-t></p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="part two" id="learn-more">
+  <section class="tools" id="tools">
+    <h2><x-t lang="zh-Hant">內建調色工具</x-t><x-t lang="en">Tools</x-t></h2>
+    <div class="tool-list">
+      <div class="tool-row">
+        <b><x-t lang="zh-Hant">RAW 顯影</x-t><x-t lang="en">RAW development</x-t></b>
+        <p><x-t lang="zh-Hant">白平衡、高光回復、鏡頭校正、局部色調、暗部提亮、降噪與細節。</x-t><x-t lang="en">White balance, highlight recovery, lens correction, local tone mapping, shadow boost, noise reduction and detail.</x-t></p>
+      </div>
+      <div class="tool-row">
+        <b><x-t lang="zh-Hant">光線與 RGB 曲線</x-t><x-t lang="en">Light &amp; RGB curves</x-t></b>
+        <p><x-t lang="zh-Hant">曝光、對比、高光、陰影與褪色，搭配總亮度與紅、綠、藍四組獨立曲線。</x-t><x-t lang="en">Exposure, contrast, highlights, shadows and fade, alongside independent luminance, red, green and blue curves.</x-t></p>
+      </div>
+      <div class="tool-row">
+        <b><x-t lang="zh-Hant">8 色 HSL 與分色</x-t><x-t lang="en">8-colour HSL &amp; split toning</x-t></b>
+        <p><x-t lang="zh-Hant">色溫、色調、飽和度、八色單色（紅、橙、黃、綠、青、藍、紫、洋紅）獨立調整，以及高光／陰影分色。</x-t><x-t lang="en">Temperature, tint, saturation, individual control over 8 hues (red through magenta), and highlight/shadow split toning.</x-t></p>
+      </div>
+      <div class="tool-row">
+        <b><x-t lang="zh-Hant">底片質感與印字</x-t><x-t lang="en">Texture &amp; finish</x-t></b>
+        <p><x-t lang="zh-Hant">顆粒、紅色光暈（Halation）、柔光（Bloom）、柔焦與暗角，加上拍立得相框與日期印字。</x-t><x-t lang="en">Grain, red halation, bloom, softness and vignette, plus instant frames and date stamps.</x-t></p>
+      </div>
+      <div class="tool-row">
+        <b><x-t lang="zh-Hant">多場景自動適應</x-t><x-t lang="en">Scene adaptation</x-t></b>
+        <p><x-t lang="zh-Hant">針對不同光線的照片逐張微調，自動建立隨場景變化的風格規則。</x-t><x-t lang="en">Fine-tune individual photos in different lighting to build adaptive look rules automatically.</x-t></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="learn-more">
     <h2><x-t lang="zh-Hant">深入了解</x-t><x-t lang="en">Learn more</x-t></h2>
-    <div class="asks">
+    <div class="faq-list">
       <details>
         <summary><x-t lang="zh-Hant">為什麼「RAW 顯影」和「光線」都有曝光與對比？</x-t><x-t lang="en">Why do both RAW development and Light have exposure and contrast?</x-t></summary>
         <p><x-t lang="zh-Hant">「RAW 顯影」發生在解碼感測器原始資料的階段。這裡的曝光（EV）與高光減曝能把過亮天空或燈泡原本藏在感測器裡的細節救回來，局部色調、暗部提亮與降噪也都在還沒有壓縮之前處理。</x-t><x-t lang="en">RAW development runs while decoding the sensor data. Its exposure (EV) and highlight protection pull real detail back out of bright skies or lamps, and handle local tone mapping, shadow lift and noise reduction before any display curve is applied.</x-t></p>
@@ -77,7 +378,7 @@
       <details>
         <summary><x-t lang="zh-Hant">「整個風格」和「這張照片」有什麼差別？</x-t><x-t lang="en">What’s the difference between Whole look and This photo?</x-t></summary>
         <p><x-t lang="zh-Hant">「整個風格」是你這捲底片的預設配方，所有照片都會先套用這組設定，包括 RAW 顯影、光線、曲線、HSL 與質感。</x-t><x-t lang="en">Whole look is your film’s baseline recipe. Every photograph starts from these settings — RAW development, Light, curves, HSL and texture.</x-t></p>
-        <p><x-t lang="zh-Hant">切到「這張照片」時，你的微調只會記錄在這張照片當前的場景條件上。多調幾張不同光線（例如逆光、室內、夜景）的照片後，KezLook Creator 會自動歸納出隨場景變化的適應規則，讓同一個風格在不同環境下都能穩定出片。</x-t><x-t lang="en">Switching to This photo saves offsets for just that photograph’s lighting. Once you tune a few shots across different scenes (backlit, indoor, night), KezLook Creator automatically learns adaptive rules so the same look stays balanced everywhere.</x-t></p>
+        <p><x-t lang="zh-Hant">切到「這張照片」時，你的微調只會記錄在這張照片當前的場景條件上。多調幾張不同光線（例如逆光、室內、夜景）的照片後，Look Creator 會自動歸納出隨場景變化的適應規則，讓同一個風格在不同環境下都能穩定出片。</x-t><x-t lang="en">Switching to This photo saves offsets for just that photograph’s lighting. Once you tune a few shots across different scenes (backlit, indoor, night), Look Creator automatically learns adaptive rules so the same look stays balanced everywhere.</x-t></p>
       </details>
       <details>
         <summary><x-t lang="zh-Hant">ProRAW、一般 RAW 與快速模式有什麼不同？</x-t><x-t lang="en">How do ProRAW, ordinary RAW, and Fast mode differ?</x-t></summary>
@@ -87,13 +388,64 @@
       </details>
     </div>
   </section>
+
+  <section class="steps" id="install">
+    <h2><x-t lang="zh-Hant">安裝與匯入</x-t><x-t lang="en">Install &amp; import</x-t></h2>
+    <div class="step-list">
+      <div class="step-item">
+        <span class="step-num">01</span>
+        <div>
+          <b><x-t lang="zh-Hant">下載並放進「應用程式」</x-t><x-t lang="en">Download and move to Applications</x-t></b>
+          <p><x-t lang="zh-Hant">解壓縮後，將 Kez Look Creator 拖進 Applications 資料夾。</x-t><x-t lang="en">Unzip and drag Kez Look Creator into your Applications folder.</x-t></p>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-num">02</span>
+        <div>
+          <b><x-t lang="zh-Hant">第一次開啟（ad-hoc 簽章）</x-t><x-t lang="en">First launch (ad-hoc signed)</x-t></b>
+          <p><x-t lang="zh-Hant">若 macOS 提示無法驗證開發者，在終端機執行一次即可：</x-t><x-t lang="en">If macOS blocks the app on first launch, run this once in Terminal:</x-t></p>
+          <div class="cmd-line">
+            <code>xattr -cr "/Applications/Kez Look Creator.app"</code>
+            <button class="copy-btn" type="button" data-copy='xattr -cr "/Applications/Kez Look Creator.app"'><x-t lang="zh-Hant">複製</x-t><x-t lang="en">Copy</x-t></button>
+          </div>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-num">03</span>
+        <div>
+          <b><x-t lang="zh-Hant">匯出 .kezlook 傳回 iPhone</x-t><x-t lang="en">Send .kezlook to your iPhone</x-t></b>
+          <p><x-t lang="zh-Hant">AirDrop 到手機並用 kez cam 開啟，或在「我的風格」裡按下「匯入 .kezlook」。</x-t><x-t lang="en">AirDrop the file to your iPhone to open it in kez cam, or choose Import .kezlook inside My looks.</x-t></p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
 <footer>
-  <span>KezLook Creator v1.0.1</span>
-  <nav><a href="../iphone/"><x-t lang="zh-Hant">iPhone 版</x-t><x-t lang="en">For iPhone</x-t></a><a href="https://github.com/KevinWang0829/kezcam/releases/tag/look-creator-v1.0.1"><x-t lang="zh-Hant">版本說明</x-t><x-t lang="en">Release notes</x-t></a><a href="../../">kez cam</a><a href="../../privacy/"><x-t lang="zh-Hant">隱私權政策</x-t><x-t lang="en">Privacy</x-t></a></nav>
+  <div class="wrap">
+    <span>kez cam · Look Creator</span>
+    <nav>
+      <a href="../../"><x-t lang="zh-Hant">kez cam 首頁</x-t><x-t lang="en">kez cam</x-t></a>
+      <a href="https://github.com/KevinWang0829/kezcam/releases/tag/look-creator-v1.0.1">Releases</a>
+      <a href="../../privacy/"><x-t lang="zh-Hant">隱私權政策</x-t><x-t lang="en">Privacy</x-t></a>
+    </nav>
+  </div>
 </footer>
-<script src="../../assets/cat.js"></script>
+
 <script src="../hand.js"></script>
-<script type="module" src="mac.js"></script>
+<script>
+  document.querySelectorAll('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(btn.dataset.copy); } catch {}
+    const zh = btn.querySelector('[lang="zh-Hant"]');
+    const en = btn.querySelector('[lang="en"]');
+    const oldZh = zh.textContent, oldEn = en.textContent;
+    zh.textContent = '已複製'; en.textContent = 'Copied';
+    setTimeout(() => { zh.textContent = oldZh; en.textContent = oldEn; }, 1400);
+  }));
+  if (location.hash === '#learn-more') {
+    const first = document.querySelector('#learn-more details');
+    if (first) first.open = true;
+  }
+</script>
 </body>
 </html>
