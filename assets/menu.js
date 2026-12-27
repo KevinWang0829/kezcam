@@ -6,7 +6,7 @@
     ['kez cam', 'kez cam', at('./'), 'cam'],
     ['KezLook Creator', 'KezLook Creator', at('lookcreator/'), 'look'],
     ['從早到晚', 'DayFlow', new URL('/dayflow/', 'https://kevinwang0829.github.io').href, 'day'],
-    ['作品集', 'Portfolio', 'https://kevinwang0829.github.io/', 'photo']];
+    ['作品集', 'Portfolio', 'https://kevinwang0829.github.io/', 'kw']];
   const page = location.origin + location.pathname, now = page.startsWith(places[1][2]) ? 1 : 0;
   const menu = document.createElement('nav'); menu.id = 'menu'; menu.popover = 'auto'; menu.setAttribute('aria-label', 'Menu');
   menu.innerHTML = places.map(([zh, en, href, icon], i) => {
