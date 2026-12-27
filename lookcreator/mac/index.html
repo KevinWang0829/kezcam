@@ -248,10 +248,12 @@
   footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
   footer nav a:hover { color: var(--ink); }
 </style>
+<link rel="stylesheet" href="../../assets/menu.css">
 </head>
 <body>
 <header>
   <div class="wrap">
+    <button class="menu-btn" type="button" aria-label="選單" data-en-aria-label="Menu"><i></i><i></i><i></i></button>
     <a class="brand" href="../../">
       <picture>
         <source srcset="../../assets/icon-dark.png" media="(prefers-color-scheme: dark)">
@@ -448,5 +450,6 @@
     if (first) first.open = true;
   }
 </script>
+<script src="../../assets/menu.js"></script>
 </body>
 </html>

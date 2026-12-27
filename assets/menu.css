@@ -1,0 +1,17 @@
+/* 頂欄最左邊的三條線和它的選單（內容在 menu.js）。 */
+header .brand { margin-right: auto; } header .wrap > .menu-btn { margin-right: -12px; }
+.menu-btn { flex: none; position: relative; width: 44px; height: 44px; margin: 0 0 0 -13px; color: var(--ink); border-radius: 12px; -webkit-tap-highlight-color: transparent; }
+.menu-btn:active { opacity: .5; }
+.menu-btn i { position: absolute; left: 13px; top: 21.25px; width: 18px; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform .25s cubic-bezier(.32,.72,0,1), opacity .15s; }
+.menu-btn i:nth-child(1) { transform: translateY(-6px); } .menu-btn i:nth-child(3) { transform: translateY(6px); }
+body:has(#menu:popover-open) .menu-btn i:nth-child(1) { transform: rotate(45deg); } body:has(#menu:popover-open) .menu-btn i:nth-child(2) { opacity: 0; } body:has(#menu:popover-open) .menu-btn i:nth-child(3) { transform: rotate(-45deg); }
+#menu { position: fixed; inset: auto; margin: 0; width: 232px; padding: 8px; border: 1px solid var(--hairline); border-radius: 20px; background: var(--canvas); color: var(--ink); transform-origin: 18px 0; opacity: 0; transform: scale(.94) translateY(-4px); transition: opacity .16s, transform .22s cubic-bezier(.32,.72,0,1), display .22s allow-discrete, overlay .22s allow-discrete; }
+#menu:popover-open { opacity: 1; transform: none; }
+@starting-style { #menu:popover-open { opacity: 0; transform: scale(.94) translateY(-4px); } }
+#menu a { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 8px; border-radius: 12px; font-size: 15px; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+#menu a[aria-current] { font-weight: 600; } #menu a:active { background: var(--chip, var(--mist)); } @media (hover: hover) { #menu a:hover { background: var(--chip, var(--mist)); } }
+#menu img { display: block; width: 32px; height: 32px; border-radius: 8px; box-shadow: 0 0 0 1px var(--hairline); }
+#menu .lang-btn { display: none; }
+/* 很窄的手機：中英切換收進選單，頂欄才放得下 */
+@media (max-width: 374px) { header .lang-btn { display: none !important; } #menu .lang-btn { display: flex; width: 100%; height: 48px; padding: 0 8px 0 52px; font-size: 15px; } header nav a.creator-link { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { #menu, .menu-btn i { transition: none; } }
