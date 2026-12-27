@@ -62,9 +62,9 @@
 
   .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 32px; }
   @media (max-width: 640px) { .wrap { padding: 0 20px; } }
-  #tour, #looks, #share, #creator, #faq { scroll-margin-top: 48px; }
+  #tour, #looks, #share, #creator, #faq { scroll-margin-top: 64px; }
 
-  header { position: absolute; inset: 0 0 auto; z-index: 5; }
+  header { position: fixed; inset: 0 0 auto; z-index: 5; background: var(--canvas); }
   header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
   .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; min-height: 44px; white-space: nowrap; }
   .brand picture { display: flex; }
@@ -169,7 +169,7 @@
     align-items: start;
   }
   .look-row:last-child { padding-bottom: 0; }
-  .look-info { display: flex; align-items: flex-start; gap: 14px; position: sticky; top: 40px; }
+  .look-info { display: flex; align-items: flex-start; gap: 14px; position: sticky; top: 88px; }
   .look-info svg { flex: none; margin-top: 2px; }
   .look-info h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
   .look-info p { font-size: 14px; line-height: 1.55; color: var(--secondary); margin-top: 4px; }
@@ -315,7 +315,14 @@
     html { scroll-behavior: auto; }
     .prints button, .phone-shot img { transition: none; }
   }
+  /* 手機頂欄放不下全部：下載按鈕出現時，KezLook Creator 讓位 */
+  @media (max-width: 720px) {
+    header nav { position: relative; --bar-gap: 14px; }
+    header nav a.creator-link { position: absolute; right: calc(100% + 14px); }
+    header.far nav a.creator-link { opacity: 0; visibility: hidden; }
+  }
 </style>
+<link rel="stylesheet" href="./assets/bar.css">
 </head>
 <body>
 <header>
@@ -333,6 +340,7 @@
       <a class="hide-sm" href="#share"><x-t lang="zh-Hant">分享</x-t><x-t lang="en">Share</x-t></a>
       <a class="creator-link" href="./lookcreator/">KezLook Creator</a>
       <button class="lang-btn" type="button" aria-label="中文 / English"><span data-l="zh">中</span>/<span data-l="en">EN</span></button>
+      <a class="bar-get" href="https://apps.apple.com/app/kez-cam/id6849609413"><x-t lang="zh-Hant">下載</x-t><x-t lang="en">Get</x-t></a>
     </nav>
   </div>
 </header>
@@ -343,7 +351,7 @@
     <div class="walk-at walk-open" id="walk-open">
       <h1><x-t lang="zh-Hant">帶著相機，<br>走一趟</x-t><x-t lang="en">Take a camera,<br>go for a walk</x-t></h1>
       <p><x-t lang="zh-Hant">底片、CCD、拍立得的質感，按下快門就是成品。</x-t><x-t lang="en">Film, CCD and instant looks, developed the moment you shoot.</x-t></p>
-      <a class="btn-ink store-link" href="https://apps.apple.com/app/kez-cam/id6849609413"><x-t lang="zh-Hant">在 App Store 下載</x-t><x-t lang="en">Get it on the App Store</x-t></a>
+      <a class="btn-ink store-link" data-first-get href="https://apps.apple.com/app/kez-cam/id6849609413"><x-t lang="zh-Hant">在 App Store 下載</x-t><x-t lang="en">Get it on the App Store</x-t></a>
       <small class="soon"><x-t lang="zh-Hant">免費下載，iPhone 需 iOS 27 以上</x-t><x-t lang="en">Free for iPhone with iOS 27 or later</x-t></small>
     </div>
     <div class="walk-at walk-stop">
@@ -589,6 +597,7 @@
       <a href="#looks"><x-t lang="zh-Hant">風格</x-t><x-t lang="en">Looks</x-t></a>
       <a href="./lookcreator/">KezLook Creator</a>
       <a href="./privacy/"><x-t lang="zh-Hant">隱私權政策</x-t><x-t lang="en">Privacy</x-t></a>
+      <a href="https://kevinwang0829.github.io/"><x-t lang="zh-Hant">作品集</x-t><x-t lang="en">Portfolio</x-t></a>
     </nav>
   </div>
 </footer>
@@ -605,6 +614,7 @@
 
 <script src="./assets/cat.js"></script>
 <script src="./assets/walk.js"></script>
+<script src="./assets/bar.js"></script>
 <script src="./lookcreator/hand.js"></script>
 <script>
   const $ = s => document.querySelector(s);

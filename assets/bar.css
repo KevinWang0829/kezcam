@@ -1,0 +1,8 @@
+/* 頂欄的下載按鈕（行為在 bar.js）。按鈕的位置先留好，還沒出現時其他項目往右靠齊，所以出現時只有滑動、不會跳。 */
+header nav { --bar-w: 64px; --bar-gap: 20px; }
+header nav .bar-get { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: var(--bar-w); height: 34px; min-height: 0; padding: 0; border-radius: 17px; background: var(--ink); color: var(--on-ink); font-size: 14px; font-weight: 600; white-space: nowrap; }
+header nav .bar-get:hover { color: var(--on-ink); } header nav .bar-get:active { opacity: .7; } header nav .bar-get::after { content: ''; position: absolute; inset: -5px 0; }
+header nav > * { transition: transform .3s cubic-bezier(.32,.72,0,1), opacity .2s, visibility .2s; }
+header:not(.far) nav > :not(.bar-get) { transform: translateX(calc(var(--bar-w) + var(--bar-gap))); }
+header:not(.far) .bar-get { opacity: 0; visibility: hidden; transform: scale(.85); }
+@media (prefers-reduced-motion: reduce) { header nav > * { transition: none; } }
